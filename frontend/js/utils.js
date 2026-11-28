@@ -12,4 +12,4 @@ function toast(msg, type = 'ok') {
     (type === 'error' ? 'bg-red-600' : 'bg-slate-800');
   el.textContent = msg;
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 3000);
+  setTimeout(() => el.remove(), 3000);}

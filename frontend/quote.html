@@ -13,10 +13,10 @@
     @media (min-width: 640px) { dialog { margin: auto; } }
   </style>
 </head>
-<body class="min-h-screen bg-slate-50 pb-28 font-sans text-slate-900">
+<body class="min-h-screen bg-white pb-28 font-sans text-slate-900">
 
   <header class="sticky top-0 z-20 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex h-12 w-full max-w-2xl items-center px-4 sm:px-6 md:px-8 lg:max-w-4xl">
+    <div class="mx-auto flex h-12 w-full max-w-6xl items-center px-4 sm:px-6 md:px-8 ">
       <button id="back" class="-ml-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100" aria-label="Back to compare quotes">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       </button>
@@ -24,9 +24,9 @@
     </div>
   </header>
 
-  <main class="mx-auto w-full max-w-2xl px-4 pt-6 pb-8"
+  <main class="mx-auto w-full max-w-6xl px-4 pt-6 pb-8 sm:px-6 md:px-8">
     <div id="content">
-      <div class="space-y-5">
+      <div class="divide-y divide-slate-200 lg:col-span-7">
         <div class="space-y-5">
           <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div class="flex items-start justify-between gap-3">
@@ -85,7 +85,7 @@
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2 2 0 0 1-3-3z"/></svg>Repairs</a>
       <a href="profile.html" class="flex h-11 w-11 items-center justify-center" aria-label="Profile"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><circle cx="12" cy="18" r="3"/></svg></a>
     </div>
-  </nav>
+  </na>
 
   <!-- Choose this quote -->
   <dialog id="dlg-choose" class="w-full max-w-md rounded-t-2xl p-0 sm:rounded-2xl" aria-labelledby="t-choose">
@@ -138,6 +138,8 @@
   </dialog>
 
   <script defer src="js/quote.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/utils.js"></script>
 </body>
 </html>
 

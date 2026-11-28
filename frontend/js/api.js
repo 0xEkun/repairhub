@@ -1,11 +1,9 @@
-// Shared API helper for ALL pages (one file).
-// Safe by design: it never throws, never redirects and never touches the page,
-// so a missing or broken backend can't stop a page from previewing.
+
 (function () {
   'use strict';
 
   var config = {
-    USE_BACKEND: false, // flip to true when the backend is running
+    USE_BACKEND: false, // flips to true when the backend is running
     BASE_URL: 'http://localhost:5000/api/v1', // from the backend README
     TIMEOUT_MS: 5000,
     // UNCONFIRMED: the README says quotes are not built yet, and lists the field

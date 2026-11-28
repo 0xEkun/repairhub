@@ -1,6 +1,4 @@
-// Fills the Quote Details page with real data when the backend is available.
-// The page's built-in content always stays as the fallback, so nothing here
-// can blank or block the preview: every step is guarded.
+
 (function () {
   'use strict';
 
