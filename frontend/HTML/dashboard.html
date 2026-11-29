@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepairHub – Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Colour emoji font so the 👋 looks the same (yellow hand) on every computer and phone -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: '#0A3DFF',      /* main blue */
+            page: '#EEF0F8',       /* light page background */
+            tile: '#F6F8FC',       /* category tile background */
+            avatar: '#C8730E'      /* orange avatar */
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-page font-sans text-gray-900">
+  <div class="mx-auto min-h-screen max-w-md px-4 pb-32 pt-6 sm:px-5 md:max-w-3xl md:px-8 lg:max-w-5xl">
+
+    <!-- ===== Header ===== -->
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-lg font-bold text-white">R</div>
+        <span class="text-xl font-medium">RepairHub</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="notifications-btn" aria-label="Notifications"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 shadow-sm">
+          <!-- Notification bell (exact icon from Figma) -->
+
+          <svg class="notification-icon" width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 8.05C0 6.38333 0.370833 4.85417 1.1125 3.4625C1.85417 2.07083 2.85 0.916667 4.1 0L5.275 1.6C4.275 2.33333 3.47917 3.25833 2.8875 4.375C2.29583 5.49167 2 6.71667 2 8.05H0ZM18 8.05C18 6.71667 17.7042 5.49167 17.1125 4.375C16.5208 3.25833 15.725 2.33333 14.725 1.6L15.9 0C17.15 0.916667 18.1458 2.07083 18.8875 3.4625C19.6292 4.85417 20 6.38333 20 8.05H18ZM2 17.05V15.05H4V8.05C4 6.66667 4.41667 5.4375 5.25 4.3625C6.08333 3.2875 7.16667 2.58333 8.5 2.25V1.55C8.5 1.13333 8.64583 0.779167 8.9375 0.4875C9.22917 0.195833 9.58333 0.05 10 0.05C10.4167 0.05 10.7708 0.195833 11.0625 0.4875C11.3542 0.779167 11.5 1.13333 11.5 1.55V2.25C12.8333 2.58333 13.9167 3.2875 14.75 4.3625C15.5833 5.4375 16 6.66667 16 8.05V15.05H18V17.05H2ZM10 20.05C9.45 20.05 8.97917 19.8542 8.5875 19.4625C8.19583 19.0708 8 18.6 8 18.05H12C12 18.6 11.8042 19.0708 11.4125 19.4625C11.0208 19.8542 10.55 20.05 10 20.05ZM6 15.05H14V8.05C14 6.95 13.6083 6.00833 12.825 5.225C12.0417 4.44167 11.1 4.05 10 4.05C8.9 4.05 7.95833 4.44167 7.175 5.225C6.39167 6.00833 6 6.95 6 8.05V15.05Z" fill="#1B1B1B"/>
+        </svg>
+        </button>
+        <div id="user-avatar"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-avatar text-lg text-white">D</div>
+      </div>
+    </header>
+
+    <!-- ===== Greeting ===== -->
+    <section class="mt-10">
+      <h1 class="text-2xl font-semibold">
+        Hello, <span id="user-name">Daniel</span>.<span class="font-['Noto_Color_Emoji'] text-xl font-normal">👋</span>
+      </h1>
+      <p class="mt-2 text-sm text-gray-700">Get your repair sorted without the guesswork.</p>
+    </section>
+
+    <!-- ===== Search ===== -->
+    <div class="mt-8 flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
+      <svg class="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+      </svg>
+      <input id="search-input" type="text" placeholder="Search location or shops"
+        class="w-full bg-transparent text-sm placeholder-gray-500 outline-none" />
+    </div>
+
+    <!-- ===== Device Categories ===== -->
+    <section class="mt-8">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-medium">Device Categories</h2>
+        <a href="#" class="flex items-center gap-1 text-sm font-medium text-brand">
+          View all
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+
+      <div id="category-grid" class="mt-4 grid grid-cols-4 gap-x-2 gap-y-4 text-center sm:gap-x-3 md:grid-cols-8">
+
+        <!-- All (active) -->
+        <button data-category="all" class="category-btn flex flex-col items-center gap-2">
+          <span class="flex aspect-square w-full items-center justify-center rounded-xl border border-gray-100 bg-tile text-brand">
+            <!-- exact icon from Figma -->
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21.2667 16.4L15.6 10.7333C15.4667 10.6 15.3724 10.4556 15.3173 10.3C15.2622 10.1444 15.2342 9.97778 15.2333 9.8C15.2324 9.62222 15.2604 9.45556 15.3173 9.3C15.3742 9.14444 15.4684 9 15.6 8.86667L21.2667 3.2C21.4 3.06667 21.5444 2.97244 21.7 2.91733C21.8556 2.86222 22.0222 2.83422 22.2 2.83333C22.3778 2.83244 22.5444 2.86044 22.7 2.91733C22.8556 2.97422 23 3.06844 23.1333 3.2L28.8 8.86667C28.9333 9 29.028 9.14444 29.084 9.3C29.14 9.45556 29.1676 9.62222 29.1667 9.8C29.1658 9.97778 29.1382 10.1444 29.084 10.3C29.0298 10.4556 28.9351 10.6 28.8 10.7333L23.1333 16.4C23 16.5333 22.8556 16.628 22.7 16.684C22.5444 16.74 22.3778 16.7676 22.2 16.7667C22.0222 16.7658 21.8556 16.7382 21.7 16.684C21.5444 16.6298 21.4 16.5351 21.2667 16.4ZM4 13.3333V5.33333C4 4.95556 4.128 4.63911 4.384 4.384C4.64 4.12889 4.95644 4.00089 5.33333 4H13.3333C13.7111 4 14.028 4.128 14.284 4.384C14.54 4.64 14.6676 4.95644 14.6667 5.33333V13.3333C14.6667 13.7111 14.5387 14.028 14.2827 14.284C14.0267 14.54 13.7102 14.6676 13.3333 14.6667H5.33333C4.95556 14.6667 4.63911 14.5387 4.384 14.2827C4.12889 14.0267 4.00089 13.7102 4 13.3333ZM17.3333 26.6667V18.6667C17.3333 18.2889 17.4613 17.9724 17.7173 17.7173C17.9733 17.4622 18.2898 17.3342 18.6667 17.3333H26.6667C27.0444 17.3333 27.3613 17.4613 27.6173 17.7173C27.8733 17.9733 28.0009 18.2898 28 18.6667V26.6667C28 27.0444 27.872 27.3613 27.616 27.6173C27.36 27.8733 27.0436 28.0009 26.6667 28H18.6667C18.2889 28 17.9724 27.872 17.7173 27.616C17.4622 27.36 17.3342 27.0436 17.3333 26.6667ZM4 26.6667V18.6667C4 18.2889 4.128 17.9724 4.384 17.7173C4.64 17.4622 4.95644 17.3342 5.33333 17.3333H13.3333C13.7111 17.3333 14.028 17.4613 14.284 17.7173C14.54 17.9733 14.6676 18.2898 14.6667 18.6667V26.6667C14.6667 27.0444 14.5387 27.3613 14.2827 27.6173C14.0267 27.8733 13.7102 28.0009 13.3333 28H5.33333C4.95556 28 4.63911 27.872 4.384 27.616C4.12889 27.36 4.00089 27.0436 4 26.6667ZM6.66667 12H12V6.66667H6.66667V12ZM22.2333 13.6L26 9.83333L22.2333 6.06667L18.4667 9.83333L22.2333 13.6ZM20 25.3333H25.3333V20H20V25.3333ZM6.66667 25.3333H12V20H6.66667V25.3333Z" fill="#1D63ED"/>
+            </svg>
+          </span>
+          <span class="text-sm">All</span>
+        </button>
+
+        <!-- Mobile: tall phone with a dot at the bottom -->
+        <button data-category="mobile" class="category-btn flex flex-col items-center gap-2">
+          <span class="flex aspect-square w-full items-center justify-center rounded-xl border border-gray-100 bg-tile text-gray-800">
+            <!-- exact icon from Figma -->
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.6667 2.66666H21.3333C22.8061 2.66666 24 3.86056 24 5.33332V26.6667C24 28.1394 22.8061 29.3333 21.3333 29.3333H10.6667C9.19391 29.3333 8 28.1394 8 26.6667V5.33332C8 3.86056 9.19391 2.66666 10.6667 2.66666Z" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#1E293B"/>
+              <path d="M15.9333 24H16.0667" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#1E293B"/>
+            </svg>
+          </span>
+          <span class="text-sm">Mobile</span>
+        </button>
+
+        <!-- Laptop: screen with a wider base underneath -->
+        <button data-category="laptop" class="category-btn flex flex-col items-center gap-2">
+          <span class="flex aspect-square w-full items-center justify-center rounded-xl border border-gray-100 bg-tile text-gray-800">
+            <!-- exact icon from Figma -->
+            <svg width="30" height="23" viewBox="0 0 30 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.99998 17.3333H3.33331C2.80288 17.3333 2.29417 17.5441 1.9191 17.9191C1.54403 18.2942 1.33331 18.8029 1.33331 19.3333C1.33331 19.8638 1.54403 20.3725 1.9191 20.7476C2.29417 21.1226 2.80288 21.3333 3.33331 21.3333H26C26.5304 21.3333 27.0391 21.1226 27.4142 20.7476C27.7893 20.3725 28 19.8638 28 19.3333C28 18.8029 27.7893 18.2942 27.4142 17.9191C27.0391 17.5441 26.5304 17.3333 26 17.3333H25.3333M3.99998 17.3333H25.3333M3.99998 17.3333V5.60001C3.99998 4.10668 3.99998 3.36001 4.29065 2.78934C4.54665 2.28668 4.95331 1.88001 5.45598 1.62401C6.02665 1.33334 6.77331 1.33334 8.26665 1.33334H21.0666C22.56 1.33334 23.3066 1.33334 23.876 1.62401C24.3786 1.88001 24.7866 2.28668 25.0426 2.78934C25.3333 3.35868 25.3333 4.10534 25.3333 5.59601V17.3333" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#1E293B"/>
+            </svg>
+          </span>
+          <span class="text-sm">Laptop</span>
+        </button>
+
+        <!-- Tablet: wider rounded rectangle with a dot -->
+        <button data-category="tablet" class="category-btn flex flex-col items-center gap-2">
+          <span class="flex aspect-square w-full items-center justify-center rounded-xl border border-gray-100 bg-tile text-gray-800">
+            <!-- exact icon from Figma -->
+            <svg width="24" height="27" viewBox="0 0 24 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.33333 1H19.6667C21.5076 1 23 2.49238 23 4.33333V22.3333C23 24.1743 21.5076 25.6667 19.6667 25.6667H4.33333C2.49238 25.6667 1 24.1743 1 22.3333V4.33333C1 2.49238 2.49238 1 4.33333 1Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E293B"/>
+              <path d="M12 21.3333H12.0133" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#1E293B"/>
+            </svg>
+          </span>
+          <span class="text-sm">Tablet</span>
+        </button>
+
+        <!-- Computers (exact icon from Figma) -->
+        <button data-category="computers" class="category-btn flex flex-col items-center gap-2">
+          <span class="flex aspect-square w-full items-center justify-center rounded-xl border border-gray-100 bg-tile">
+            <svg width="29" height="26" viewBox="0 0 29 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 25H19.6667M17 25C16.4696 25 15.9609 24.7893 15.5858 24.4142C15.2107 24.0391 15 23.5304 15 23V19.6667M17 25H14.3333M15 19.6667H14.3333M15 19.6667H19.6667C23.4373 19.6667 25.324 19.6667 26.4947 18.4947C27.6667 17.324 27.6667 15.4373 27.6667 11.6667V9C27.6667 5.22933 27.6667 3.34267 26.4947 2.172C25.324 1 23.4373 1 19.6667 1H9C5.22933 1 3.34267 1 2.172 2.172C1 3.34267 1 5.22933 1 9V11.6667C1 15.4373 1 17.324 2.172 18.4947C3.34267 19.6667 5.22933 19.6667 9 19.6667H13.6667M14.3333 19.6667H13.6667M14.3333 19.6667V25M14.3333 25H11.6667M11.6667 25H9M11.6667 25C12.1971 25 12.7058 24.7893 13.0809 24.4142C13.456 24.0391 13.6667 23.5304 13.6667 23V19.6667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E293B"/>
+            </svg>
+          </span>
+          <span class="text-sm leading-tight">Computers</span>
+        </button>
+
+        <!-- Home Appliances (exact icon from Figma) -->
+        <button data-category="appliances" class="category-btn flex flex-col items-center gap-2">
+          <span class="flex aspect-square w-full items-center justify-center rounded-xl border border-gray-100 bg-tile">
+            <svg width="21" height="30" viewBox="0 0 21 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 0H3C2.20462 0.000893291 1.44208 0.317251 0.879666 0.879666C0.317251 1.44208 0.000893291 2.20462 0 3V28C0.000595527 28.5303 0.211501 29.0386 0.586444 29.4136C0.961388 29.7885 1.46975 29.9994 2 30H19C19.5303 29.9994 20.0386 29.7885 20.4136 29.4136C20.7885 29.0386 20.9994 28.5303 21 28V3C20.9991 2.20462 20.6828 1.44208 20.1203 0.879666C19.5579 0.317251 18.7954 0.000893291 18 0ZM19 28H2V14H19V28ZM19 12H2V3C2.00033 2.73488 2.10579 2.48072 2.29326 2.29326C2.48072 2.10579 2.73488 2.00033 3 2H18C18.2651 2.00033 18.5193 2.10579 18.7067 2.29326C18.8942 2.48072 18.9997 2.73488 19 3V12Z" fill="#1E293B"/>
+              <!-- fridge door handles (shown in the design, missing from the copied SVG) -->
+              <path d="M5.5 5.5V8.5M5.5 17.5V22.5" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="text-sm leading-tight">Home Appliances</span>
+        </button>
+
+        <!-- Watch (exact icon from Figma) -->
+        <button data-category="watch" class="category-btn flex flex-col items-center gap-2">
+          <span class="flex aspect-square w-full items-center justify-center rounded-xl border border-gray-100 bg-tile">
+            <svg width="22" height="30" viewBox="0 0 22 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.66665 28H14.6666M6.66665 1.33334H14.6666M1.33331 8.00001C1.33331 7.29277 1.61426 6.61449 2.11436 6.11439C2.61446 5.6143 3.29274 5.33334 3.99998 5.33334H17.3333C18.0406 5.33334 18.7188 5.6143 19.2189 6.11439C19.719 6.61449 20 7.29277 20 8.00001V21.3333C20 22.0406 19.719 22.7189 19.2189 23.219C18.7188 23.7191 18.0406 24 17.3333 24H3.99998C3.29274 24 2.61446 23.7191 2.11436 23.219C1.61426 22.7189 1.33331 22.0406 1.33331 21.3333V8.00001Z" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#1E293B"/>
+            </svg>
+          </span>
+          <span class="text-sm">Watch</span>
+        </button>
+
+        <!-- Camera (exact icon from Figma) -->
+        <button data-category="camera" class="category-btn flex flex-col items-center gap-2">
+          <span class="flex aspect-square w-full items-center justify-center rounded-xl border border-gray-100 bg-tile">
+          <svg class="camera-icon" width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 20C30 20.5304 29.7893 21.0391 29.4142 21.4142C29.0391 21.7893 28.5304 22 28 22H4C3.46957 22 2.96086 21.7893 2.58579 21.4142C2.21071 21.0391 2 20.5304 2 20V8C2 7.46957 2.21071 6.96086 2.58579 6.58579C2.96086 6.21071 3.46957 6 4 6H6.344C7.93448 5.99913 9.45953 5.36681 10.584 4.242L12.244 2.586C12.618 2.21188 13.125 2.00117 13.654 2H18.342C18.8724 2.00011 19.381 2.2109 19.756 2.586L21.412 4.242C21.9693 4.79943 22.6309 5.2416 23.3591 5.54324C24.0873 5.84489 24.8678 6.00009 25.656 6H28C28.5304 6 29.0391 6.21071 29.4142 6.58579C29.7893 6.96086 30 7.46957 30 8V20ZM4 4C2.93913 4 1.92172 4.42143 1.17157 5.17157C0.421427 5.92172 0 6.93913 0 8L0 20C0 21.0609 0.421427 22.0783 1.17157 22.8284C1.92172 23.5786 2.93913 24 4 24H28C29.0609 24 30.0783 23.5786 30.8284 22.8284C31.5786 22.0786 32 21.0609 32 20V8C32 6.93913 31.5786 5.92172 30.8284 5.17157C30.0786 4.42143 29.0609 4 28 4H25.656C24.5952 3.99977 23.578 3.5782 22.828 2.828L21.172 1.172C20.422 0.421802 19.4048 0.00022655 18.344 0H13.656C12.5952 0.00022655 11.578 0.421802 10.828 1.172L9.172 2.828C8.42203 3.5782 7.40478 3.99977 6.344 4H4Z" fill="#1E293B"/>
+          <path d="M16 18C14.6739 18 13.4021 17.4732 12.4645 16.5355C11.5268 15.5979 11 14.3261 11 13C11 11.6739 11.5268 10.4021 12.4645 9.46447C13.4021 8.52678 14.6739 8 16 8C17.3261 8 18.5979 8.52678 19.5355 9.46447C20.4732 10.4021 21 11.6739 21 13C21 14.3261 20.4732 15.5979 19.5355 16.5355C18.5979 17.4732 17.3261 18 16 18ZM16 20C17.8565 20 19.637 19.2625 20.9497 17.9497C22.2625 16.637 23 14.8565 23 13C23 11.1435 22.2625 9.36301 20.9497 8.05025C19.637 6.7375 17.8565 6 16 6C14.1435 6 12.363 6.7375 11.0503 8.05025C9.7375 9.36301 9 11.1435 9 13C9 14.8565 9.7375 16.637 11.0503 17.9497C12.363 19.2625 14.1435 20 16 20ZM6 9C6 9.26522 5.89464 9.51957 5.70711 9.70711C5.51957 9.89464 5.26522 10 5 10C4.73478 10 4.48043 9.89464 4.29289 9.70711C4.10536 9.51957 4 9.26522 4 9C4 8.73478 4.10536 8.48043 4.29289 8.29289C4.48043 8.10536 4.73478 8 5 8C5.26522 8 5.51957 8.10536 5.70711 8.29289C5.89464 8.10536 6 9.26522 6 9Z" fill="#1E293B"/>
+        </svg>
+          </span>
+          <span class="text-sm">Camera</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Your repairs ===== -->
+    <section class="mt-8">
+      <h2 class="text-base font-medium">Your repairs</h2>
+
+      <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+
+        <a href="#" id="link-repair-requests"
+          class="flex items-center gap-4 rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-sm">
+          <svg class="h-6 w-6 shrink-0 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="7" y="3" width="10" height="18" rx="2" /><path stroke-linecap="round" d="M12 17.5h.01" />
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-medium">Repair requests</p>
+            <p class="mt-1 text-xs text-gray-700">Your existing requests and their current repair statuses.</p>
+          </div>
+          <svg class="h-5 w-5 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" />
+          </svg>
+        </a>
+
+        <a href="#" id="link-shops-near-you"
+          class="flex items-center gap-4 rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-sm">
+          <svg class="h-6 w-6 shrink-0 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M12 21s-6-5.5-6-11a6 6 0 1112 0c0 5.5-6 11-6 11z" /><circle cx="12" cy="10" r="2.2" />
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-medium">Shops near you</p>
+            <p class="mt-1 text-xs text-gray-700">Meet repair experts around you.</p>
+          </div>
+          <svg class="h-5 w-5 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" />
+          </svg>
+        </a>
+
+        <a href="#" id="link-message-technician"
+          class="flex items-center gap-4 rounded-xl border border-gray-200 bg-white px-5 py-4 shadow-sm">
+          <svg class="h-6 w-6 shrink-0 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linejoin="round" d="M12 20a8 8 0 10-7.1-4.3L4 20l4.3-.9A8 8 0 0012 20z" />
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-medium">Message your technician</p>
+            <p class="mt-1 text-xs text-gray-700">Message the shop working on your repair.</p>
+          </div>
+          <svg class="h-5 w-5 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Bottom nav ===== -->
+  <nav class="fixed bottom-5 left-1/2 w-[calc(100%-2rem)] max-w-[310px] -translate-x-1/2">
+    <div class="flex items-center justify-between rounded-full border border-gray-200 bg-white py-2.5 pl-3 pr-6 shadow-md sm:pl-6 sm:pr-9">
+
+      <!-- Dashboard (active): blue pill with a house outline -->
+      <a href="#" data-nav="dashboard"
+        class="nav-link flex items-center gap-2.5 rounded-full bg-brand py-3 pl-4 pr-6 text-xs sm:pl-5 sm:pr-8 font-medium text-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1z" />
+        </svg>
+        Dashboard
+      </a>
+
+      <!-- Repairs / tools (exact icon from Figma) -->
+      <a href="#" data-nav="repairs" aria-label="Repairs" class="nav-link flex items-center justify-center">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.9908 12.678L1.5641 22.1047C1.30941 22.3507 1.10626 22.6449 0.966498 22.9703C0.826741 23.2956 0.753178 23.6455 0.750101 23.9996C0.747024 24.3537 0.814495 24.7048 0.948577 25.0325C1.08266 25.3603 1.28067 25.658 1.53105 25.9084C1.78143 26.1588 2.07917 26.3568 2.40689 26.4909C2.73461 26.6249 3.08576 26.6924 3.43984 26.6893C3.79392 26.6863 4.14384 26.6127 4.46918 26.4729C4.79452 26.3332 5.08878 26.13 5.33477 25.8753L14.7614 16.4487M20.5148 16.9353L25.6854 22.106C25.9401 22.352 26.1433 22.6462 26.283 22.9716C26.4228 23.2969 26.4964 23.6469 26.4994 24.0009C26.5025 24.355 26.435 24.7062 26.301 25.0339C26.1669 25.3616 25.9689 25.6593 25.7185 25.9097C25.4681 26.1601 25.1704 26.3581 24.8426 26.4922C24.5149 26.6263 24.1638 26.6937 23.8097 26.6907C23.4556 26.6876 23.1057 26.614 22.7804 26.4743C22.455 26.3345 22.1608 26.1314 21.9148 25.8767L13.6361 17.5993M6.5681 6.40733L3.73744 7.34867L0.910768 2.63533L2.7961 0.75L7.51077 3.578L6.5681 6.40733ZM6.5681 6.40733L10.3414 10.1807" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+          <path d="M10.9908 12.678C9.86545 9.80732 10.0854 6.04066 12.4054 3.72066C14.7254 1.40066 19.0054 0.892657 21.3614 2.30732L17.3081 6.36066L16.9308 10.5087L21.0788 10.1327L25.1321 6.07799C26.5481 8.43532 26.0388 12.7153 23.7188 15.034C21.3988 17.354 17.6334 17.574 14.7628 16.4487" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+        </svg>
+      </a>
+
+      <!-- Profile (exact icon from Figma) -->
+      <a href="#" data-nav="profile" aria-label="Profile" class="nav-link flex items-center justify-center">
+        <svg width="20" height="28" viewBox="0 0 20 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.77417 12.5151C9.64083 12.5018 9.48083 12.5018 9.33417 12.5151C7.80377 12.4632 6.35369 11.8176 5.29101 10.7151C4.22832 9.61257 3.63649 8.13973 3.64083 6.60846C3.64083 3.3418 6.28083 0.688462 9.56083 0.688462C10.3374 0.674454 11.1091 0.813537 11.8319 1.09777C12.5547 1.382 13.2144 1.80581 13.7734 2.34501C14.3324 2.88421 14.7798 3.52824 15.0899 4.24031C15.4 4.95239 15.5668 5.71858 15.5808 6.49513C15.5948 7.27168 15.4558 8.04338 15.1715 8.76618C14.8873 9.48898 14.4635 10.1487 13.9243 10.7077C13.3851 11.2667 12.7411 11.7141 12.029 12.0242C11.3169 12.3343 10.5507 12.5011 9.77417 12.5151ZM3.1075 17.4351C-0.119167 19.5951 -0.119167 23.1151 3.1075 25.2618C6.77417 27.7151 12.7875 27.7151 16.4542 25.2618C19.6808 23.1018 19.6808 19.5818 16.4542 17.4351C12.8008 14.9951 6.7875 14.9951 3.1075 17.4351Z" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Your JavaScript will go here later -->
+   <script src="../Javascript/dashboard.js"></script>
+</body>
+</html>
