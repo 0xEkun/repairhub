@@ -1,0 +1,378 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+    --text:#111111;
+    --text-muted: #3d3d3d;
+    --border: #d6d6d6;
+    --surface: #ffffff;
+    --icon-bg: #f1f1f1;
+    --avatar: #c8741a;
+    --nav-active: #6a8aab;
+    --radius-card: 14px;
+    --radius-tile: 12px;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    line-height: 1.4;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ========== PAGE WRAPPER ========== */
+.app {
+    max-width: 390px;
+    margin: 0 auto;
+    padding: 32px 20px 120px;
+}
+
+/* ========== HEADER ========== */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.logo {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.top-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--icon-bg);
+    display: grid;
+    place-items: center;
+}
+
+.icon-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    background: var(--avatar);
+    color: #ffffff;
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+}
+
+/* ========== GREETING ========== */
+.greeting h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.greeting p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* ========== SEARCH ========== */
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    margin: 24px 0 32px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.search svg {
+    width: 18px;
+    height: 18px;
+    color: #555555;
+    flex-shrink: 0;
+}
+
+.search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    appearance: none;
+}
+
+.search input::placeholder {
+    color: #777777;
+}
+
+.search:focus-within {
+    border-color: var(--nav-active);
+}
+
+/* ========== SECTION HEADINGS ========== */
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.view-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.view-all svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ========== DEVICE CATEGORIES ========== */
+.categories {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 12px;
+    margin-bottom: 36px;
+}
+
+.category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.category__tile {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tile);
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease;
+}
+
+.category__tile svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* Grey placeholder tiles (Watch & second Tablet) */
+.category__tile--placeholder {
+    background:  #d9d9d9;
+    border-color: #d9d9d9;
+}
+
+.category:hover .category__tile:not(.category__tile--placeholder) {
+    background: #f7f7f7;
+}
+
+/* ========== REPAIR CARDS ========== */
+.repairs {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.repair-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    transition: background 0.2s ease;
+}
+
+.repair-card:hover {
+    background:  #f9f9f9;
+}
+
+.repair-card__icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.repair-card__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.repair-card__title {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.repair-card__desc {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.repair-card__arrow svg {
+    width: 18px;
+    height: 18px;
+    color: #555555;
+}
+
+/* ========== BOTTOM NAV ========== */
+.bottom-nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 298px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--nav-active);
+    border-radius: 40px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 30px;
+    color: #1b1b1b;
+}
+
+.nav-item svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1;
+}
+
+.nav-item--active {
+    background: var(--nav-active);
+    color: #ffffff;
+    padding: 0 32px 0 22px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav-item--active svg {
+    width: 24px;
+    height: 24px;
+}
+
+
+/* ========== RESPONSIVE ========== */
+
+/* Small phones (320px – 359px) */
+@media (max-width: 359px) {
+    .app {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .categories {
+        gap: 16px 8px;
+    }
+
+    .category {
+        font-size: 12px;
+    }
+
+    .nav-item--active {
+        padding: 0 18px 0 14px;
+    }
+}
+
+/* Tablets (600px and up) */
+@media (min-width: 600px) {
+    .app {
+        max-width: 720px;
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .greeting h1 {
+        font-size: 28px;
+    }
+
+    .categories {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .repairs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Laptops and desktops (1024px and up) */
+@media (min-width: 1024px) {
+    .app {
+        max-width: 1080px;
+    }
+
+    .repairs {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Preserve the original filled Figma icons */
+.notification-icon path,
+.camera-icon path {
+    stroke: none;
+}

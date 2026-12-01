@@ -68,7 +68,7 @@
                 <div class="flex items-baseline justify-between text-xl font-semibold"><span>Total</span><span>₦78,500</span></div>
                 <div class="mt-4 flex justify-between"><span class="font-medium">Warranty</span><span>30days</span></div>
               </div>
-              <button id="btn-price" data-open="dlg-price" command="show-modal" commandfor="dlg-price" class="mt-3 min-h-[44px] w-full rounded-lg bg-brand font-medium text-white hover:bg-brand-dark">Request Price Change</button>
+              <button data-open="dlg-price" command="show-modal" commandfor="dlg-price" class="mt-3 min-h-[44px] w-full rounded-lg bg-brand font-medium text-white hover:bg-brand-dark">Request Price Change</button>
             </div>
           </section>
         </div>
@@ -78,8 +78,8 @@
             <p class="mt-2 text-sm text-slate-700">30 days from collection</p>
           </section>
           <div class="flex flex-col gap-3">
-            <button id="btn-choose" data-open="dlg-choose" command="show-modal" commandfor="dlg-choose" class="min-h-[44px] w-full rounded-lg bg-brand font-medium text-white hover:bg-brand-dark">Choose this quote</button>
-            <button id="btn-ask" data-open="dlg-ask" command="show-modal" commandfor="dlg-ask" class="min-h-[44px] w-full rounded-lg border border-brand bg-white font-medium hover:bg-slate-50">Ask a question</button>
+            <button data-open="dlg-choose" command="show-modal" commandfor="dlg-choose" class="min-h-[44px] w-full rounded-lg bg-brand font-medium text-white hover:bg-brand-dark">Choose this quote</button>
+            <button data-open="dlg-ask" command="show-modal" commandfor="dlg-ask" class="min-h-[44px] w-full rounded-lg border border-brand bg-white font-medium hover:bg-slate-50">Ask a question</button>
           </div>
           <p class="text-center text-xs text-slate-500">Contact details are shared once you book.</p>
         </div>
@@ -111,7 +111,7 @@
       </label>
       <div class="flex gap-3">
         <button type="submit" formmethod="dialog" formnovalidate data-close class="min-h-[44px] flex-1 rounded-lg border border-slate-300 font-medium">Cancel</button>
-        <button id="btn-choose-quote" type="submit" class="min-h-[44px] flex-1 rounded-lg bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-60">Choose this quote</button>
+        <button type="submit" class="min-h-[44px] flex-1 rounded-lg bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-60">Choose this quote</button>
       </div>
     </form>
   </dialog>

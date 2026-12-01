@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepairHub – Compare quotes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/compare-quotes.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: '#0A3DFF',      /* main blue (same as dashboard) */
+            page: '#EEF0F8',       /* light page background */
+            badge: '#D3DCF9',      /* light blue badge background */
+            badgeLine: '#2D4FD6',  /* blue badge border */
+            iconBlue: '#1E3A9E',   /* blue for clock / shield / briefcase icons */
+            muted: '#5B6478'       /* grey text */
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-page font-sans text-gray-900">
+
+  <!-- ===== Header ===== -->
+  <header class="sticky top-0 z-10 bg-page/95 shadow-[0_8px_16px_-8px_rgba(15,23,42,0.08)] backdrop-blur">
+    <div class="relative mx-auto flex h-14 max-w-md items-center justify-center px-4 sm:px-5 md:max-w-3xl md:px-8 lg:max-w-5xl">
+      <a href="dashboard.html" id="back-btn" aria-label="Go back"
+        class="absolute left-4 flex h-10 w-10 items-center justify-center sm:left-5 md:left-8">
+        <svg class="h-6 w-6" fill="none" stroke="#1B1B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+      </a>
+      <h1 class="text-base font-semibold">Compare quotes</h1>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-md px-4 pb-36 pt-5 sm:px-5 md:max-w-3xl md:px-8 lg:max-w-5xl">
+
+    <!-- ===== Repair summary ===== -->
+    <section class="flex items-start justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-8">
+      <div class="max-w-[200px] md:max-w-none">
+        <p id="device-issue" class="text-base leading-6">iPhone 13 · Cracked screen</p>
+        <!-- "Ajah, Lagos · Workshop" stays on one line; "drop-off" always goes to the second line -->
+        <p id="device-location" class="mt-1 text-sm leading-5">
+          <span class="whitespace-nowrap">Ajah, Lagos · Workshop</span><br />
+          <span class="whitespace-nowrap">drop-off</span>
+        </p>
+      </div>
+      <span id="time-left"
+        class="shrink-0 rounded-full border border-badgeLine bg-badge px-2 py-0.5 text-xs text-gray-900">31h left to choose</span>
+    </section>
+
+    <p class="mt-6 text-sm leading-5 text-muted">
+      Quotes are itemised so you can compare the work, not a referral.
+    </p>
+
+    <!-- ===== Quote cards ===== -->
+    <section id="quote-list" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Quote 1 -->
+      <article data-quote-id="1" class="quote-card rounded-xl border border-gray-200 bg-white p-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[15px]">Emeka Okafor</h2>
+            <span class="rounded-full border border-badgeLine bg-badge px-2.5 py-1 text-[11px] leading-none">Verified</span>
+          </div>
+          <p class="quote-price text-xl font-semibold">₦78,500</p>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-end justify-between gap-x-3 gap-y-3">
+          <ul class="space-y-1 text-xs leading-5 sm:text-[13px]">
+            <li>· Diagnosis ₦0</li>
+            <li>· Labour ₦18,500</li>
+            <li>· Original Screen ₦60,000</li>
+          </ul>
+          <ul class="ml-auto space-y-1.5 text-xs leading-5 text-muted sm:text-[13px]">
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+              Ready in 2 days
+            </li>
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 01-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 011-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 011.52 0C14.51 3.81 17 5 19 5a1 1 0 011 1z" /><path d="M9 12l2 2 4-4" /></svg>
+              30-day warranty
+            </li>
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2" /><path d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" /><path d="M22 13a18.15 18.15 0 01-20 0" /></svg>
+              48 completed jobs
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button type="button" class="choose-btn rounded-md border border-brand bg-brand px-2 py-1.5 text-xs font-medium text-white sm:text-[13px]">Choose quote</button>
+          <button type="button" class="breakdown-btn rounded-md border border-[#1E2A5A] bg-white px-2 py-1.5 text-xs font-medium sm:text-[13px]">See full breakdown</button>
+        </div>
+      </article>
+
+      <!-- Quote 2 -->
+      <article data-quote-id="2" class="quote-card rounded-xl border border-gray-200 bg-white p-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[15px]">Kunle Tech</h2>
+            <span class="rounded-full border border-badgeLine bg-badge px-2.5 py-1 text-[11px] leading-none">Verified</span>
+          </div>
+          <p class="quote-price text-xl font-semibold">₦42,500</p>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-end justify-between gap-x-3 gap-y-3">
+          <ul class="space-y-1 text-xs leading-5 sm:text-[13px]">
+            <li>· Diagnosis ₦0</li>
+            <li>· Labour ₦18,500</li>
+            <li>· Original Screen ₦60,000</li>
+          </ul>
+          <ul class="ml-auto space-y-1.5 text-xs leading-5 text-muted sm:text-[13px]">
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+              Ready in 2 days
+            </li>
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 01-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 011-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 011.52 0C14.51 3.81 17 5 19 5a1 1 0 011 1z" /><path d="M9 12l2 2 4-4" /></svg>
+              7-day warranty
+            </li>
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2" /><path d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" /><path d="M22 13a18.15 18.15 0 01-20 0" /></svg>
+              19 completed jobs
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button type="button" class="choose-btn rounded-md border border-brand bg-brand px-2 py-1.5 text-xs font-medium text-white sm:text-[13px]">Choose quote</button>
+          <button type="button" class="breakdown-btn rounded-md border border-[#1E2A5A] bg-white px-2 py-1.5 text-xs font-medium sm:text-[13px]">See full breakdown</button>
+        </div>
+      </article>
+
+      <!-- Quote 3 -->
+      <article data-quote-id="3" class="quote-card rounded-xl border border-gray-200 bg-white p-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[15px]">Adaeze Repair</h2>
+            <span class="rounded-full border border-badgeLine bg-badge px-2.5 py-1 text-[11px] leading-none">Verified</span>
+          </div>
+          <p class="quote-price text-xl font-semibold">₦78,500</p>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-end justify-between gap-x-3 gap-y-3">
+          <ul class="space-y-1 text-xs leading-5 sm:text-[13px]">
+            <li>· Diagnosis ₦0</li>
+            <li>· Labour ₦18,500</li>
+            <li>· Original Screen ₦60,000</li>
+          </ul>
+          <ul class="ml-auto space-y-1.5 text-xs leading-5 text-muted sm:text-[13px]">
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+              Ready in 2 days
+            </li>
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 01-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 011-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 011.52 0C14.51 3.81 17 5 19 5a1 1 0 011 1z" /><path d="M9 12l2 2 4-4" /></svg>
+              30-day warranty
+            </li>
+            <li class="flex items-center justify-end gap-2">
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="#1E3A9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2" /><path d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" /><path d="M22 13a18.15 18.15 0 01-20 0" /></svg>
+              48 completed jobs
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <button type="button" class="choose-btn rounded-md border border-brand bg-brand px-2 py-1.5 text-xs font-medium text-white sm:text-[13px]">Choose quote</button>
+          <button type="button" class="breakdown-btn rounded-md border border-[#1E2A5A] bg-white px-2 py-1.5 text-xs font-medium sm:text-[13px]">See full breakdown</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Continue button ===== -->
+    <button type="button" id="continue-btn"
+      class="mt-6 w-full rounded-xl border border-[#0631C9] bg-brand py-3.5 text-base font-medium text-white shadow-sm md:mx-auto md:block md:max-w-md">
+      Continue with Selected Quote
+    </button>
+  </main>
+
+  <!-- ===== Bottom nav (Repairs is active on this screen) ===== -->
+  <nav class="fixed bottom-5 left-1/2 w-[calc(100%-2rem)] max-w-[290px] -translate-x-1/2">
+    <div class="flex items-center justify-between rounded-full border border-gray-200 bg-white py-2.5 pl-6 pr-6 shadow-md">
+
+      <!-- Dashboard / home -->
+      <a href="dashboard.html" data-nav="dashboard" aria-label="Dashboard" class="nav-link flex items-center justify-center">
+        <svg class="h-7 w-7" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1z" />
+        </svg>
+      </a>
+
+      <!-- Repairs (active): blue pill, white tools icon (Figma icon, recoloured white) -->
+      <a href="#" data-nav="repairs"
+        class="nav-link flex items-center gap-2.5 rounded-full bg-brand py-3 pl-5 pr-6 text-xs font-medium text-white">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.9908 12.678L1.5641 22.1047C1.30941 22.3507 1.10626 22.6449 0.966498 22.9703C0.826741 23.2956 0.753178 23.6455 0.750101 23.9996C0.747024 24.3537 0.814495 24.7048 0.948577 25.0325C1.08266 25.3603 1.28067 25.658 1.53105 25.9084C1.78143 26.1588 2.07917 26.3568 2.40689 26.4909C2.73461 26.6249 3.08576 26.6924 3.43984 26.6893C3.79392 26.6863 4.14384 26.6127 4.46918 26.4729C4.79452 26.3332 5.08878 26.13 5.33477 25.8753L14.7614 16.4487M20.5148 16.9353L25.6854 22.106C25.9401 22.352 26.1433 22.6462 26.283 22.9716C26.4228 23.2969 26.4964 23.6469 26.4994 24.0009C26.5025 24.355 26.435 24.7062 26.301 25.0339C26.1669 25.3616 25.9689 25.6593 25.7185 25.9097C25.4681 26.1601 25.1704 26.3581 24.8426 26.4922C24.5149 26.6263 24.1638 26.6937 23.8097 26.6907C23.4556 26.6876 23.1057 26.614 22.7804 26.4743C22.455 26.3345 22.1608 26.1314 21.9148 25.8767L13.6361 17.5993M6.5681 6.40733L3.73744 7.34867L0.910768 2.63533L2.7961 0.75L7.51077 3.578L6.5681 6.40733ZM6.5681 6.40733L10.3414 10.1807" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF"/>
+          <path d="M10.9908 12.678C9.86545 9.80732 10.0854 6.04066 12.4054 3.72066C14.7254 1.40066 19.0054 0.892657 21.3614 2.30732L17.3081 6.36066L16.9308 10.5087L21.0788 10.1327L25.1321 6.07799C26.5481 8.43532 26.0388 12.7153 23.7188 15.034C21.3988 17.354 17.6334 17.574 14.7628 16.4487" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF"/>
+        </svg>
+        Repairs
+      </a>
+
+      <!-- Profile (Figma icon) -->
+      <a href="#" data-nav="profile" aria-label="Profile" class="nav-link flex items-center justify-center">
+        <svg width="20" height="28" viewBox="0 0 20 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.77417 12.5151C9.64083 12.5018 9.48083 12.5018 9.33417 12.5151C7.80377 12.4632 6.35369 11.8176 5.29101 10.7151C4.22832 9.61257 3.63649 8.13973 3.64083 6.60846C3.64083 3.3418 6.28083 0.688462 9.56083 0.688462C10.3374 0.674454 11.1091 0.813537 11.8319 1.09777C12.5547 1.382 13.2144 1.80581 13.7734 2.34501C14.3324 2.88421 14.7798 3.52824 15.0899 4.24031C15.4 4.95239 15.5668 5.71858 15.5808 6.49513C15.5948 7.27168 15.4558 8.04338 15.1715 8.76618C14.8873 9.48898 14.4635 10.1487 13.9243 10.7077C13.3851 11.2667 12.7411 11.7141 12.029 12.0242C11.3169 12.3343 10.5507 12.5011 9.77417 12.5151ZM3.1075 17.4351C-0.119167 19.5951 -0.119167 23.1151 3.1075 25.2618C6.77417 27.7151 12.7875 27.7151 16.4542 25.2618C19.6808 23.1018 19.6808 19.5818 16.4542 17.4351C12.8008 14.9951 6.7875 14.9951 3.1075 17.4351Z" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Your JavaScript will go here later -->
+   <script src="../Javascript/compare-quotes.js"></script>
+</body>
+</html>
