@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RepairHub Admin - Warranty Claims</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="../CSS/admin.warranty-claims.css">
+</head>
+
+<body>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <span class="brand-logo">R</span>
+        <span>RepairHub</span>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <!-- OVERVIEW -->
+        <a href="#" class="nav-link">
+          <span class="nav-icon">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.2667 13.5667L11.6 7.90002C11.4667 7.76669 11.3724 7.62224 11.3173 7.46669C11.2622 7.31113 11.2342 7.14446 11.2333 6.96669C11.2324 6.78891 11.2604 6.62224 11.3173 6.46669C11.3742 6.31113 11.4684 6.16669 11.6 6.03335L17.2667 0.366687C17.4 0.233354 17.5444 0.139132 17.7 0.0840205C17.8556 0.0289094 18.0222 0.000909402 18.2 2.05129e-05C18.3778 -0.000868376 18.5444 0.0271316 18.7 0.0840205C18.8556 0.140909 19 0.235132 19.1333 0.366687L24.8 6.03335C24.9333 6.16669 25.028 6.31113 25.084 6.46669C25.14 6.62224 25.1676 6.78891 25.1667 6.96669C25.1658 7.14446 25.1382 7.31113 25.084 7.46669C25.0298 7.62224 24.9351 7.76669 24.8 7.90002L19.1333 13.5667C19 13.7 18.8556 13.7947 18.7 13.8507C18.5444 13.9067 18.3778 13.9342 18.2 13.9334C18.0222 13.9325 17.8556 13.9049 17.7 13.8507C17.5444 13.7965 17.4 13.7018 17.2667 13.5667ZM0 10.5V2.50002C0 2.12224 0.128 1.8058 0.384 1.55069C0.64 1.29558 0.956445 1.16758 1.33333 1.16669H9.33333C9.71111 1.16669 10.028 1.29469 10.284 1.55069C10.54 1.80669 10.6676 2.12313 10.6667 2.50002V10.5C10.6667 10.8778 10.5387 11.1947 10.2827 11.4507C10.0267 11.7067 9.71022 11.8342 9.33333 11.8334H1.33333C0.955556 11.8334 0.639111 11.7054 0.384 11.4494C0.128889 11.1934 0.000888889 10.8769 0 10.5ZM13.3333 23.8334V15.8334C13.3333 15.4556 13.4613 15.1391 13.7173 14.884C13.9733 14.6289 14.2898 14.5009 14.6667 14.5H22.6667C23.0444 14.5 23.3613 14.628 23.6173 14.884C23.8733 15.14 24.0009 15.4565 24 15.8334V23.8334C24 24.2111 23.872 24.528 23.616 24.784C23.36 25.04 23.0436 25.1676 22.6667 25.1667H14.6667C14.2889 25.1667 13.9724 25.0387 13.7173 24.7827C13.4622 24.5267 13.3342 24.2102 13.3333 23.8334ZM0 23.8334V15.8334C0 15.4556 0.128 15.1391 0.384 14.884C0.64 14.6289 0.956445 14.5009 1.33333 14.5H9.33333C9.71111 14.5 10.028 14.628 10.284 14.884C10.54 15.14 10.6676 15.4565 10.6667 15.8334V23.8334C10.6667 24.2111 10.5387 24.528 10.2827 24.784C10.0267 25.04 9.71022 25.1676 9.33333 25.1667H1.33333C0.955556 25.1667 0.639111 25.0387 0.384 24.7827C0.128889 24.5267 0.000888889 24.2102 0 23.8334ZM2.66667 9.16669H8V3.83335H2.66667V9.16669ZM18.2333 10.7667L22 7.00002L18.2333 3.23335L14.4667 7.00002L18.2333 10.7667ZM16 22.5H21.3333V17.1667H16V22.5ZM2.66667 22.5H8V17.1667H2.66667V22.5Z" fill="#1B1B1B"/>
+            </svg>
+          </span>
+          <span>Overview</span>
+        </a>
+
+        <!-- VERIFICATIONS -->
+        <a href="#" class="nav-link">
+          <span class="nav-icon">
+            <svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23.9467 8.69333C23.9733 8.46667 24 8.22667 24 8C24 4.82667 21.1467 2.28 17.9733 2.72C17.0533 1.08 15.2933 0 13.3333 0C11.3733 0 9.61333 1.06667 8.69333 2.72C5.52 2.28 2.66667 4.84 2.66667 8C2.66667 8.22667 2.68 8.46667 2.72 8.69333C1.08 9.61333 0 11.3733 0 13.3333C0 15.2933 1.06667 17.0533 2.72 17.9733C2.69333 18.2 2.66667 18.44 2.66667 18.6667C2.66667 21.84 5.52 24.3733 8.69333 23.9467C9.61333 25.5867 11.3733 26.6667 13.3333 26.6667C15.2933 26.6667 17.0533 25.6 17.9733 23.9467C21.1467 24.3733 24 21.8267 24 18.6667C24 18.44 23.9867 18.2 23.9467 17.9733C25.5867 17.0533 26.6667 15.2933 26.6667 13.3333C26.6667 11.3733 25.6 9.61333 23.9467 8.69333ZM22.0267 15.8933L20.56 16.28L21.1333 17.68C21.2533 17.9867 21.32 18.32 21.32 18.6533C21.32 20.12 20.12 21.32 18.6533 21.32C18.32 21.32 17.9867 21.2533 17.68 21.12L16.28 20.5467L15.8933 22.0133C15.5867 23.1733 14.5333 23.9867 13.3333 23.9867C12.1333 23.9867 11.08 23.1733 10.7733 22.0133L10.3867 20.5467L8.98667 21.12C8.68 21.24 8.34667 21.32 8.01333 21.32C6.54667 21.32 5.34667 20.12 5.34667 18.6533C5.34667 18.32 5.41333 17.9867 5.53333 17.68L6.10667 16.28L4.64 15.8933C3.48 15.5867 2.66667 14.5333 2.66667 13.3333C2.66667 12.1333 3.48 11.08 4.64 10.7733L6.10667 10.3867L5.53333 8.98667C5.41333 8.68 5.34667 8.34667 5.34667 8.01333C5.34667 6.54667 6.54667 5.34667 8.01333 5.34667C8.34667 5.34667 8.68 5.41333 8.98667 5.54667L10.3867 6.12L10.7733 4.65333C11.08 3.49333 12.1333 2.68 13.3333 2.68C14.5333 2.68 15.5867 3.49333 15.8933 4.65333L16.28 6.12L17.68 5.54667C17.9867 5.42667 18.32 5.34667 18.6533 5.34667C20.12 5.34667 21.32 6.54667 21.32 8.01333C21.32 8.34667 21.2533 8.68 21.1333 8.98667L20.56 10.3867L22.0267 10.7733C23.1867 11.08 24 12.1333 24 13.3333C24 14.5333 23.1867 15.5867 22.0267 15.8933Z" fill="#1B1B1B"/>
+            <path d="M9.5 13.5L12 16L17.5 10.5" stroke="#1B1B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Verifications</span>
+        </a>
+
+        <!-- WARRANTY CLAIMS -->
+        <a href="#" class="nav-link active">
+          <span class="nav-icon">
+            <svg width="24" height="26" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.4388 0.208305C11.2504 -0.0694351 12.1313 -0.0694351 12.9428 0.208305L20.7508 2.86964C21.5772 3.15218 22.2841 3.70524 22.7571 4.43936C23.2301 5.17348 23.4417 6.04571 23.3575 6.91497L22.3468 17.3043C22.2938 17.8557 22.1229 18.3893 21.8457 18.869C21.5685 19.3486 21.1915 19.7631 20.7402 20.0843L13.9162 24.9603C13.2676 25.4232 12.4923 25.6753 11.6956 25.6822C10.8988 25.6891 10.1193 25.4506 9.46283 24.999L2.69349 20.339C2.22695 20.0179 1.83635 19.5986 1.54911 19.1105C1.26188 18.6224 1.08497 18.0774 1.03083 17.5136L0.0174915 6.90964C-0.0652655 6.04091 0.147252 5.16965 0.620714 4.43659C1.09418 3.70354 1.80094 3.15149 2.62683 2.86964L10.4388 0.208305ZM12.1602 2.50164C11.8557 2.39881 11.5259 2.39881 11.2215 2.50164L3.40949 5.16564C3.09964 5.27104 2.83444 5.47793 2.65683 5.75283C2.47921 6.02772 2.39958 6.35452 2.43082 6.68031L3.44549 17.2843C3.48549 17.711 3.71482 18.1003 4.06949 18.3443L10.8375 23.003C11.3415 23.3496 12.0108 23.3443 12.5082 22.9896L19.3335 18.1136C19.5018 17.9923 19.6424 17.8366 19.746 17.6568C19.8497 17.4771 19.914 17.2774 19.9348 17.071L20.9468 6.68164C20.9787 6.35542 20.8994 6.028 20.7217 5.75256C20.544 5.47711 20.2785 5.2698 19.9682 5.16431L12.1602 2.50164Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+            <path d="M16.6189 9.43765C16.8728 9.68378 17.0185 10.0207 17.024 10.3742C17.0295 10.7278 16.8943 11.0691 16.6482 11.323L11.2749 16.8683C11.1294 17.0189 10.9551 17.1387 10.7623 17.2205C10.5695 17.3023 10.3623 17.3445 10.1529 17.3445C9.94346 17.3445 9.7362 17.3023 9.54344 17.2205C9.35067 17.1387 9.17635 17.0189 9.03086 16.8683L6.73353 14.4977C6.61008 14.3723 6.51267 14.2237 6.44692 14.0604C6.38117 13.8972 6.34838 13.7226 6.35043 13.5467C6.35249 13.3707 6.38935 13.1969 6.4589 13.0353C6.52845 12.8736 6.6293 12.7273 6.75565 12.6049C6.88199 12.4824 7.03133 12.3861 7.19506 12.3217C7.35878 12.2572 7.53365 12.2257 7.70958 12.2292C7.88551 12.2326 8.05903 12.2708 8.22012 12.3416C8.38122 12.4124 8.5267 12.5144 8.6482 12.6417L10.1522 14.1937L14.7335 9.46698C14.9797 9.21309 15.3166 9.06737 15.6701 9.06187C16.0237 9.05637 16.365 9.19154 16.6189 9.43765Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+            </svg>
+          </span>
+          <span>Warranty Claims</span>
+        </a>
+
+        <!-- ACTIVITY -->
+        <a href="#" class="nav-link">
+          <span class="nav-icon">
+            <svg width="30" height="28" viewBox="0 0 30 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 13.8694H3.13333C4.01333 13.8694 4.46667 13.8694 4.81333 13.6294C5.14667 13.3894 5.30667 12.9627 5.61333 12.1227L7.84 6.20273C9.14667 2.68273 9.8 0.922732 10.8 1.00273C11.8 1.08273 12.1867 2.9094 12.9467 6.57606L16.0133 21.1761C16.7467 24.6827 17.1067 26.4294 18.0933 26.5094C19.08 26.5894 19.7467 24.9494 21.0933 21.6294L23.5467 15.5494C23.8667 14.7494 24.04 14.3361 24.3733 14.1094C24.7067 13.8827 25.1467 13.8827 26.0133 13.8827H28.3467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+            </svg>
+          </span>
+          <span>Activity</span>
+        </a>
+
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <header class="top-header">
+        <p>RepairHub admin / Warranty Claims</p>
+      </header>
+
+      <div class="page-content">
+
+        <section class="page-heading">
+          <h1>Review technician identity</h1>
+          <p>Identity and address documents for the Lagos pilot.</p>
+        </section>
+
+        <!-- VERIFICATION QUEUE -->
+        <section class="content-card verification-card">
+
+          <div class="section-heading">
+            <h2>Verification queue</h2>
+            <p>Review technician identity and address documents</p>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-button active" data-tab="pending" type="button">
+              Pending (8)
+            </button>
+
+            <button class="tab-button" data-tab="reviewed" type="button">
+              Recently reviewed
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Technician</th>
+                  <th>Category</th>
+                  <th>Area</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="verificationTable">
+                <tr>
+                  <td>Emeka Okafor</td>
+                  <td>Phones &amp; Tablets</td>
+                  <td>Ajah, Lagos</td>
+                  <td>30 Nov</td>
+                  <td>Pending</td>
+                  <td><button class="action-button" type="button">Open Review</button></td>
+                </tr>
+
+                <tr>
+                  <td>Adaeze repairs</td>
+                  <td>Laptops &amp; Computers</td>
+                  <td>Yaba, Lagos</td>
+                  <td>28 Nov</td>
+                  <td>Pending</td>
+                  <td><button class="action-button" type="button">Open Review</button></td>
+                </tr>
+
+                <tr>
+                  <td>Kunle Tech</td>
+                  <td>Home Appliances</td>
+                  <td>Ikeja, Lagos</td>
+                  <td>25 Nov</td>
+                  <td>Pending</td>
+                  <td><button class="action-button" type="button">Open Review</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <!-- WARRANTY CLAIMS -->
+        <section class="content-card">
+
+          <div class="section-heading">
+            <h2>Warranty Claims</h2>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Claim</th>
+                  <th>Waiting</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>MacBook Air 2020 - Chioma Adebayo</td>
+                  <td>18h waiting - Technician has not replied</td>
+                  <td><button class="action-button" type="button">Review Claim</button></td>
+                </tr>
+
+                <tr>
+                  <td>Samsung fridge - Tunde Balogun</td>
+                  <td>6h waiting - Technician declined</td>
+                  <td><button class="action-button" type="button">Review Claim</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <section class="content-card">
+
+          <div class="section-heading">
+            <h2>Recent Activity</h2>
+            <p>Operational events from the Lagos pilot.</p>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Actor</th>
+                  <th>Timestamp</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Emeka Okafor</td>
+                  <td>Phones &amp; Tablets</td>
+                  <td>29 Nov 10:32</td>
+                  <td><button class="action-button" type="button">Open Review</button></td>
+                </tr>
+
+                <tr>
+                  <td>Adaeze repairs</td>
+                  <td>Laptops &amp; Computers</td>
+                  <td>30 Nov 16:30</td>
+                  <td><button class="action-button" type="button">Open Review</button></td>
+                </tr>
+
+                <tr>
+                  <td>Kunle Tech</td>
+                  <td>Home Appliances</td>
+                  <td>1 Dec 09:20</td>
+                  <td><button class="action-button" type="button">Open Review</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="../Javascript/admin.warranty-claims.js"></script>
+
+</body>
+</html>
