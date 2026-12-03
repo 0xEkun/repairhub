@@ -1,0 +1,3 @@
+# Dependencies node_modules/**/node-modules/
+
+#OS & editor files.DS_store Thumbs.db.vscode/*!.vscode/extensions.json

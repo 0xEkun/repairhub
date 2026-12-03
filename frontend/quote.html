@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quote details · RepairHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/output.css">
+  <style>
+    dialog::backdrop { background: rgba(15, 23, 42, .45); }
+    dialog { margin: auto auto 0; }
+    @media (min-width: 640px) { dialog { margin: auto; } }
+  </style>
+</head>
+<body class="min-h-screen bg-white pb-28 font-sans text-slate-900">
+
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-12 w-full max-w-6xl items-center px-4 sm:px-6 md:px-8 ">
+      <button id="back" class="-ml-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100" aria-label="Back to compare quotes">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <h1 class="flex-1 pr-9 text-center font-medium">Quote details</h1>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-6xl px-4 pt-6 pb-8 sm:px-6 md:px-8">
+    <div id="skeleton" class="hidden space-y-4 py-4" aria-busy="true">
+      <div class="h-28 w-full animate-pulse rounded-2xl bg-slate-100"></div>
+<div class="h-48 w-full animate-pulse rounded-2xl bg-slate-100"></div>
+    </div>
+    <div id="error" class="hidden rounded-2xl border border-red-200 bg-red-50 p-5 text-sm test-red-800">
+      <p id="error-msg"></p>
+      <button id="retry" type="button" class="mt-3 rounded-lg bg-red-700 px-4 py-2 text-sm  font-medium text-white hover:bg-red-800">
+        try again
+      </button>
+    </div>
+    <div id="content">
+      <div class="divide-y divide-slate-200 lg:col-span-7">
+        <div class="space-y-5">
+          <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="break-words font-semibold">Emeka Okafor</h2>
+                <span class="rounded-full border border-slate-300 px-2.5 py-0.5 text-xs">Verified</span>
+              </div>
+              <p class="text-lg font-semibold">₦78,500</p>
+            </div>
+            <div class="mt-4 flex flex-col justify-between gap-3 text-sm min-[380px]:flex-row">
+              <ul class="space-y-1 text-slate-700"><li>· Diagnosis ₦0</li><li>· Labour ₦18,500</li><li>· Original Screen ₦60,000</li></ul>
+              <ul class="space-y-2 text-slate-600">
+                <li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Ready in 2 days</li>
+                <li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>30-day warranty</li>
+                <li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>48 completed jobs</li>
+              </ul>
+            </div>
+          </section>
+          <section>
+            <h2 class="mb-3 px-1 font-semibold">Itemised quote</h2>
+            <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <div class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+                <dl class="space-y-2.5">
+                  <div class="flex justify-between"><dt class="font-medium">Diagnosis</dt><dd>₦0</dd></div>
+                  <div class="flex justify-between"><dt class="font-medium">Labour</dt><dd>₦18,500</dd></div>
+                  <div class="flex justify-between"><dt class="font-medium">iPhone 13 screen</dt><dd>₦60,000</dd></div>
+                </dl>
+                <div class="my-4 border-t border-slate-200"></div>
+                <div class="flex items-baseline justify-between text-xl font-semibold"><span>Total</span><span>₦78,500</span></div>
+                <div class="mt-4 flex justify-between"><span class="font-medium">Warranty</span><span>30days</span></div>
+              </div>
+              <button data-open="dlg-price" command="show-modal" commandfor="dlg-price" class="mt-3 min-h-[44px] w-full rounded-lg bg-brand font-medium text-white hover:bg-brand-dark">Request Price Change</button>
+            </div>
+          </section>
+        </div>
+        <div class="space-y-5">
+          <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h2 class="font-semibold">Written warranty</h2>
+            <p class="mt-2 text-sm text-slate-700">30 days from collection</p>
+          </section>
+          <div class="flex flex-col gap-3">
+            <button data-open="dlg-choose" command="show-modal" commandfor="dlg-choose" class="min-h-[44px] w-full rounded-lg bg-brand font-medium text-white hover:bg-brand-dark">Choose this quote</button>
+            <button data-open="dlg-ask" command="show-modal" commandfor="dlg-ask" class="min-h-[44px] w-full rounded-lg border border-brand bg-white font-medium hover:bg-slate-50">Ask a question</button>
+          </div>
+          <p class="text-center text-xs text-slate-500">Contact details are shared once you book.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom nav (phones and tablets) -->
+  <nav class="fixed inset-x-0 bottom-0 z-20 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]" aria-label="Main">
+    <div class="mx-auto flex w-full max-w-md items-center justify-between rounded-full border border-slate-200 bg-white px-6 py-2 shadow-sm">
+      <a href="dashboard.html" class="flex h-11 w-11 items-center justify-center" aria-label="Home"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></a>
+      <a href="repair-request.html" aria-current="page" class="flex min-h-[44px] items-center gap-2 rounded-full bg-brand px-6 text-sm font-medium text-white">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2 2 0 0 1-3-3z"/></svg>Repairs</a>
+      <a href="profile.html" class="flex h-11 w-11 items-center justify-center" aria-label="Profile"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><circle cx="12" cy="18" r="3"/></svg></a>
+    </div>
+  </na>
+
+  <!-- Choose this quote -->
+  <dialog id="dlg-choose" class="w-full max-w-md rounded-t-2xl p-0 sm:rounded-2xl" aria-labelledby="t-choose">
+    <form method="dialog" class="space-y-4 p-5">
+      <h2 id="t-choose" class="text-lg font-semibold">Book this repair</h2>
+      <fieldset>
+        <legend class="mb-2 text-sm font-medium">How should the repair happen?</legend>
+        <label class="flex min-h-[44px] items-center gap-3 rounded-lg border border-slate-200 px-3"><input type="radio" name="mode" value="dropoff" checked> Drop off at the workshop</label>
+        <label class="mt-2 flex min-h-[44px] items-center gap-3 rounded-lg border border-slate-200 px-3"><input type="radio" name="mode" value="visit"> Technician visits me</label>
+      </fieldset>
+      <label class="block text-sm font-medium">Preferred date
+        <input id="book-date" name="date" type="date" required class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 px-3 font-normal">
+      </label>
+      <div class="flex gap-3">
+        <button type="submit" formmethod="dialog" formnovalidate data-close class="min-h-[44px] flex-1 rounded-lg border border-slate-300 font-medium">Cancel</button>
+        <button type="submit" class="min-h-[44px] flex-1 rounded-lg bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-60">Choose this quote</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Request price change -->
+  <dialog id="dlg-price" class="w-full max-w-md rounded-t-2xl p-0 sm:rounded-2xl" aria-labelledby="t-price">
+    <form method="dialog" class="space-y-4 p-5">
+      <h2 id="t-price" class="text-lg font-semibold">Request a price change</h2>
+      <label class="block text-sm font-medium">Price you would like (₦)
+        <input name="amount" type="number" min="0" step="500" inputmode="numeric" required class="mt-1 block min-h-[44px] w-full rounded-lg border border-slate-300 px-3 font-normal">
+      </label>
+      <label class="block text-sm font-medium">Reason
+        <textarea name="reason" rows="3" required class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"></textarea>
+      </label>
+      <div class="flex gap-3">
+        <button type="submit" formmethod="dialog" formnovalidate data-close class="min-h-[44px] flex-1 rounded-lg border border-slate-300 font-medium">Cancel</button>
+        <button type="submit" class="min-h-[44px] flex-1 rounded-lg bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-60">Send request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ask a question -->
+  <dialog id="dlg-ask" class="w-full max-w-md rounded-t-2xl p-0 sm:rounded-2xl" aria-labelledby="t-ask">
+    <form method="dialog" class="space-y-4 p-5">
+      <h2 id="t-ask" class="text-lg font-semibold">Ask a question</h2>
+      <label class="block text-sm font-medium">Your question
+        <textarea name="message" rows="4" required class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"></textarea>
+      </label>
+      <div class="flex gap-3">
+        <button type="submit" formmethod="dialog" formnovalidate data-close class="min-h-[44px] flex-1 rounded-lg border border-slate-300 font-medium">Cancel</button>
+        <button type="submit" class="min-h-[44px] flex-1 rounded-lg bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-60">Send question</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script defer src="js/quote.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/utils.js"></script>
+</body>
+</html>
+
+
+
