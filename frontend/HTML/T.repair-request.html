@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ECEFF7">
+
+  <title>RepairHub - Repair Request</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "Arial", "sans-serif"]
+            },
+            colors: {
+              "repair-page": "#ECEFF7",
+              "repair-blue": "#1447EC",
+              "repair-ink": "#1B1B1B"
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="../CSS/T.repair-request.css">
+
+</head>
+
+<body class="font-sans antialiased text-repair-ink">
+
+  <div class="app-shell mx-auto w-full">
+
+    <!-- HEADER -->
+    <header class="top-bar">
+
+      <a
+        class="back-button"
+        href="T.dashboard.html"
+        aria-label="Back to technician dashboard"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M19 12H5M5 12L11 6M5 12L11 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+
+      <h1>Repair Request</h1>
+
+      <span class="top-bar-spacer" aria-hidden="true"></span>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="request-content w-full">
+
+      <!-- REQUEST SUMMARY -->
+      <section class="request-summary card" aria-labelledby="request-title">
+
+        <div class="summary-top-row">
+
+          <h2 id="request-title">Loading request...</h2>
+
+          <span class="customer-badge">New Customer</span>
+
+        </div>
+
+        <p id="request-location" class="request-location">
+          Loading location...
+        </p>
+
+      </section>
+
+
+      <!-- THE PROBLEM -->
+      <section class="problem-section" aria-labelledby="problem-heading">
+
+        <h2 id="problem-heading" class="section-heading">
+          The Problem
+        </h2>
+
+        <div class="problem-card card">
+
+          <p id="request-description">
+            Loading the customer's description...
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- FAULT EVIDENCE -->
+      <section class="evidence-section" aria-labelledby="evidence-heading">
+
+        <h2 id="evidence-heading" class="section-heading">
+          Fault evidence
+        </h2>
+
+        <div class="evidence-card card">
+
+          <img
+            id="request-photo"
+            src="../images/Rectangle 1.png"
+            alt="Customer's phone with a cracked screen"
+          >
+
+          <p id="photo-caption" class="photo-caption">
+            Photo shared by Daniel
+          </p>
+
+          <p id="no-photo-message" class="no-photo-message" hidden>
+            No fault photo was attached to this request.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- REQUEST STATUS MESSAGE -->
+      <p
+        id="request-message"
+        class="request-message"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></p>
+
+
+      <!-- PREPARE QUOTE BUTTON -->
+      <button
+        id="prepare-quote-button"
+        class="prepare-quote-button"
+        type="button"
+      >
+        Prepare Quote
+      </button>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation" aria-label="Technician navigation">
+
+      <!-- HOME -->
+      <a
+        class="nav-link"
+        href="T.dashboard.html"
+        aria-label="Home"
+        title="Home"
+      >
+        <svg
+          width="26"
+          height="27"
+          viewBox="0 0 26 27"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M24.9167 22.57V13.5927C24.9167 12.8693 24.7695 12.1534 24.4841 11.4887C24.1988 10.824 23.7811 10.2242 23.2567 9.72601L14.754 1.65001C14.2584 1.17919 13.6009 0.916672 12.9173 0.916672C12.2337 0.916672 11.5763 1.17919 11.0807 1.65001L2.57667 9.72601C2.0522 10.2242 1.63458 10.824 1.34921 11.4887C1.06383 12.1534 0.916666 12.8693 0.916667 13.5927V22.57C0.916667 23.2772 1.19762 23.9555 1.69772 24.4556C2.19781 24.9557 2.87609 25.2367 3.58333 25.2367H22.25C22.9572 25.2367 23.6355 24.9557 24.1356 24.4556C24.6357 23.9555 24.9167 23.2772 24.9167 22.57Z"
+            stroke-width="1.83333"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="#1B1B1B"
+          />
+        </svg>
+      </a>
+
+
+      <!-- TOOLS -->
+      <a
+        class="nav-link"
+        href="#"
+        data-placeholder-nav="Tools"
+        aria-label="Tools"
+        title="Tools"
+      >
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M13.4 14.1427L3.97333 23.5693C3.71864 23.8153 3.51549 24.1096 3.37573 24.4349C3.23597 24.7603 3.16241 25.1102 3.15933 25.4643C3.15626 25.8183 3.22373 26.1695 3.35781 26.4972C3.49189 26.8249 3.6899 27.1227 3.94028 27.373C4.19066 27.6234 4.4884 27.8214 4.81612 27.9555C5.14385 28.0896 5.49499 28.1571 5.84907 28.154C6.20315 28.1509 6.55307 28.0774 6.87841 27.9376C7.20376 27.7978 7.49801 27.5947 7.744 27.34L17.1707 17.9133M22.924 18.4L28.0947 23.5707C28.3494 23.8167 28.5525 24.1109 28.6923 24.4362C28.832 24.7616 28.9056 25.1115 28.9087 25.4656C28.9117 25.8197 28.8443 26.1708 28.7102 26.4985C28.5761 26.8263 28.3781 27.124 28.1277 27.3744C27.8773 27.6248 27.5796 27.8228 27.2519 27.9569C26.9242 28.0909 26.573 28.1584 26.2189 28.1553C25.8649 28.1523 25.5149 28.0787 25.1896 27.9389C24.8642 27.7992 24.57 27.596 24.324 27.3413L16.0453 19.064M8.97733 7.87199L6.14667 8.81333L3.32 4.09999L5.20533 2.21466L9.92 5.04266L8.97733 7.87199ZM8.97733 7.87199L12.7507 11.6453"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="#1B1B1B"
+          />
+
+          <path
+            d="M13.4 14.1427C12.2747 11.272 12.4947 7.50533 14.8147 5.18533C17.1347 2.86533 21.4147 2.35733 23.7707 3.772L19.7173 7.82533L19.34 11.9733L23.488 11.5973L27.5413 7.54267C28.9573 9.9 28.448 14.18 26.128 16.4987C23.808 18.8187 20.042 19.038 17.172 17.9133"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="#1B1B1B"
+          />
+        </svg>
+      </a>
+
+
+      <!-- REQUEST (ACTIVE) -->
+      <a
+        class="nav-link active"
+        href="#"
+        aria-current="page"
+        aria-label="Request"
+        title="Request"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M7 2.5H13.5L19.5 8.5V19C19.5 19.663 19.2366 20.2989 18.7678 20.7678C18.2989 21.2366 17.663 21.5 17 21.5H7C6.33696 21.5 5.70107 21.2366 5.23223 20.7678C4.76339 20.2989 4.5 19.663 4.5 19V5C4.5 4.33696 4.76339 3.70107 5.23223 3.23223C5.70107 2.76339 6.33696 2.5 7 2.5Z"
+            stroke-width="2"
+            stroke-miterlimit="3.5"
+            stroke-linecap="square"
+            stroke="white"
+          />
+
+          <path
+            d="M13.5 2.5V6.5C13.5 7.03043 13.7107 7.53914 14.0858 7.91421C14.4609 8.28929 14.9696 8.5 15.5 8.5H19.5M11.5 11H16.5M11.5 15H16.5M11.5 19H14.5M7.5 10.25H9V11.75H7.5V10.25ZM7.5 14.25H9V15.75H7.5V14.25ZM7.5 18.25H9V19.75H7.5V18.25Z"
+            stroke-width="2"
+            stroke-miterlimit="3.5"
+            stroke-linecap="square"
+            stroke="white"
+          />
+        </svg>
+
+        <span>Request</span>
+      </a>
+
+
+      <!-- PROFILE -->
+      <a
+        class="nav-link"
+        href="#"
+        data-placeholder-nav="Profile"
+        aria-label="Profile"
+        title="Profile"
+      >
+        <svg
+          width="20"
+          height="28"
+          viewBox="0 0 20 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M9.77417 12.5151C9.64083 12.5018 9.48083 12.5018 9.33417 12.5151C7.80377 12.4632 6.35369 11.8176 5.29101 10.7151C4.22832 9.61257 3.63649 8.13973 3.64083 6.60846C3.64083 3.3418 6.28083 0.688462 9.56083 0.688462C10.3374 0.674454 11.1091 0.813537 11.8319 1.09777C12.5547 1.382 13.2144 1.80581 13.7734 2.34501C14.3324 2.88421 14.7798 3.52824 15.0899 4.24031C15.4 4.95239 15.5668 5.71858 15.5808 6.49513C15.5948 7.27168 15.4558 8.04338 15.1715 8.76618C14.8873 9.48898 14.4635 10.1487 13.9243 10.7077C13.3851 11.2667 12.7411 11.7141 12.029 12.0242C11.3169 12.3343 10.5507 12.5011 9.77417 12.5151ZM3.1075 17.4351C-0.119167 19.5951 -0.119167 23.1151 3.1075 25.2618C6.77417 27.7151 12.7875 27.7151 16.4542 25.2618C19.6808 23.1018 19.6808 19.5818 16.4542 17.4351C12.8008 14.9951 6.7875 14.9951 3.1075 17.4351Z"
+            stroke-width="1.375"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="#1B1B1B"
+          />
+        </svg>
+      </a>
+
+    </nav>
+
+  </div>
+
+
+  <!-- QUOTE MODAL -->
+  <div id="quote-modal" class="modal-backdrop" hidden>
+
+    <section
+      class="quote-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quote-modal-title"
+    >
+
+      <div class="modal-heading-row">
+
+        <div>
+          <h2 id="quote-modal-title">Prepare Quote</h2>
+          <p>Enter your estimate for this repair.</p>
+        </div>
+
+        <button
+          id="close-quote-modal"
+          class="modal-close"
+          type="button"
+          aria-label="Close quote form"
+        >
+          &times;
+        </button>
+
+      </div>
+
+
+      <!-- QUOTE FORM -->
+      <form id="quote-form">
+
+        <div class="quote-fields two-columns">
+
+          <label>
+            Diagnosis fee (₦)
+            <input
+              id="diagnosis-fee"
+              name="diagnosisFee"
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              required
+            >
+          </label>
+
+          <label>
+            Labour (₦)
+            <input
+              id="labour-cost"
+              name="labour"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="e.g. 12000"
+              required
+            >
+          </label>
+
+          <label>
+            Estimated hours
+            <input
+              id="estimated-hours"
+              name="estimatedHours"
+              type="number"
+              min="1"
+              step="0.5"
+              value="2"
+              required
+            >
+          </label>
+
+          <label>
+            Warranty (days)
+            <input
+              id="warranty-days"
+              name="warrantyDays"
+              type="number"
+              min="7"
+              step="1"
+              value="7"
+              required
+            >
+          </label>
+
+        </div>
+
+
+        <!-- PARTS -->
+        <div class="parts-heading-row">
+
+          <h3>Parts (optional)</h3>
+
+          <button
+            id="add-part-button"
+            class="add-part-button"
+            type="button"
+          >
+            + Add part
+          </button>
+
+        </div>
+
+        <div id="quote-parts" class="quote-parts"></div>
+
+
+        <!-- QUOTE TOTAL -->
+        <p id="quote-total" class="quote-total">
+          Estimated total: ₦0
+        </p>
+
+        <p class="total-note">
+          The API calculates and saves the final quote total.
+        </p>
+
+
+        <!-- FORM MESSAGE -->
+        <p
+          id="quote-form-message"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+
+
+        <!-- SUBMIT -->
+        <button
+          id="submit-quote-button"
+          class="submit-quote-button"
+          type="submit"
+        >
+          Submit Quote
+        </button>
+
+      </form>
+
+    </section>
+
+  </div>
+  <script src="../Javascript/T.repair-request.js"></script>
+</body>
+</html>

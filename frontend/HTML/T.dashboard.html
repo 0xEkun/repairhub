@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#EEF0FA">
+
+    <title>Technician Dashboard | RepairHub</title>
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../CSS/T.dashboard.css">
+</head>
+
+<body>
+
+    <main class="technician-dashboard">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <a href="#" class="brand">
+                <span class="brand-logo">R</span>
+                <span class="brand-name">RepairHub</span>
+            </a>
+
+            <div class="header-actions">
+
+                <!-- Notification bell: supplied SVG -->
+                <button class="notification-button" type="button" aria-label="Notifications">
+                    <svg width="20" height="21" viewBox="0 0 20 21" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 8.05C0 6.38333 0.370833 4.85417 1.1125 3.4625C1.85417 2.07083 2.85 0.916667 4.1 0L5.275 1.6C4.275 2.33333 3.47917 3.25833 2.8875 4.375C2.29583 5.49167 2 6.71667 2 8.05H0ZM18 8.05C18 6.71667 17.7042 5.49167 17.1125 4.375C16.5208 3.25833 15.725 2.33333 14.725 1.6L15.9 0C17.15 0.916667 18.1458 2.07083 18.8875 3.4625C19.6292 4.85417 20 6.38333 20 8.05H18ZM2 17.05V15.05H4V8.05C4 6.66667 4.41667 5.4375 5.25 4.3625C6.08333 3.2875 7.16667 2.58333 8.5 2.25V1.55C8.5 1.13333 8.64583 0.779167 8.9375 0.4875C9.22917 0.195833 9.58333 0.05 10 0.05C10.4167 0.05 10.7708 0.195833 11.0625 0.4875C11.3542 0.779167 11.5 1.13333 11.5 1.55V2.25C12.8333 2.58333 13.9167 3.2875 14.75 4.3625C15.5833 5.4375 16 6.66667 16 8.05V15.05H18V17.05H2ZM10 20.05C9.45 20.05 8.97917 19.8542 8.5875 19.4625C8.19583 19.0708 8 18.6 8 18.05H12C12 18.6 11.8042 19.0708 11.4125 19.4625C11.0208 19.8542 10.55 20.05 10 20.05ZM6 15.05H14V8.05C14 6.95 13.6083 6.00833 12.825 5.225C12.0417 4.44167 11.1 4.05 10 4.05C8.9 4.05 7.95833 4.44167 7.175 5.225C6.39167 6.00833 6 6.95 6 8.05V15.05Z"
+                            fill="#1B1B1B"/>
+                    </svg>
+                </button>
+
+                <button class="profile-avatar" type="button" aria-label="Profile">
+                    E
+                </button>
+
+            </div>
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <h1>
+                Hello, Emeka.
+                <span class="verified-badge" aria-label="Verified technician">
+                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.5 1.5L12.5 2.5L14.7 2.4L15.8 4.3L17.8 5.3L17.6 7.5L18.6 9.5L17.6 11.5L17.8 13.7L15.8 14.7L14.7 16.6L12.5 16.5L10.5 17.5L8.5 16.5L6.3 16.6L5.2 14.7L3.2 13.7L3.4 11.5L2.4 9.5L3.4 7.5L3.2 5.3L5.2 4.3L6.3 2.4L8.5 2.5L10.5 1.5Z"
+                            stroke="#0B45FF" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path d="M7.3 9.5L9.3 11.5L13.7 7.3"
+                            stroke="#0B45FF" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </h1>
+
+            <p>Receive requests in phone repairs...</p>
+
+        </section>
+
+
+        <!-- CUSTOMER ALERT -->
+        <section class="customer-alert">
+
+            <p class="alert-title">1 customer needs your answer</p>
+
+            <p class="alert-description">
+                Price change on iPhone 13 · ₦8,000 added
+            </p>
+
+            <a href="job-details.html" class="primary-button alert-button">
+                View request
+            </a>
+
+        </section>
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats-grid" aria-label="Dashboard statistics">
+
+            <article class="stat-card">
+                <h2>3</h2>
+                <p>Active jobs</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>5</h2>
+                <p>New requests</p>
+            </article>
+
+            <article class="stat-card">
+                <h2>1</h2>
+                <p>Claims</p>
+            </article>
+
+        </section>
+
+
+        <!-- ACTIVE JOBS -->
+        <section class="active-jobs-section">
+
+            <h2 class="section-title">Active jobs</h2>
+
+            <article class="active-job-card">
+
+                <div class="job-main-details">
+
+                    <h3>iPhone 13 Screen Repair</h3>
+
+                    <p class="job-location">Yaba, Lagos</p>
+
+                </div>
+
+                <span class="job-status">In progress</span>
+
+                <div class="job-footer">
+
+                    <div class="job-due">
+                        <span>Due</span>
+                        <strong>Today</strong>
+                    </div>
+
+                    <a href="job-details.html" class="primary-button">
+                        Open job
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- NEW MATCHING REQUESTS -->
+        <section class="matching-requests-section">
+
+            <h2 class="section-title">New matching requests</h2>
+
+            <article class="request-card">
+
+                <div class="request-information">
+                    <h3>iPhone 13 · Cracked screen · Ajah</h3>
+                    <p>Received 12 min ago</p>
+                </div>
+
+                <a href="repair-request.html" class="primary-button request-button">
+                    View Request
+                </a>
+
+            </article>
+
+
+            <article class="request-card">
+
+                <div class="request-information">
+                    <h3>Samsung washing machine · Not draining · Lekki</h3>
+                    <p>Received 38 min ago</p>
+                </div>
+
+                <a href="repair-request.html" class="primary-button request-button">
+                    View Request
+                </a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation" aria-label="Main navigation">
+
+        <a href="technician-dashboard.html" class="nav-item active">
+
+            <!-- Dashboard home icon -->
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 10.5L12 3L21 10.5V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V10.5Z"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <!-- Crossed tools: supplied SVG -->
+        <a href="repair-request.html" class="nav-icon-item" aria-label="Repair requests">
+
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.9908 12.678L1.5641 22.1047C1.30941 22.3507 1.10626 22.6449 0.966498 22.9703C0.826741 23.2956 0.753178 23.6455 0.750101 23.9996C0.747024 24.3537 0.814495 24.7048 0.948577 25.0326C1.08266 25.3603 1.28067 25.658 1.53105 25.9084C1.78143 26.1588 2.07917 26.3568 2.40689 26.4909C2.73461 26.625 3.08576 26.6924 3.43984 26.6894C3.79392 26.6863 4.14384 26.6127 4.46918 26.473C4.79452 26.3332 5.08878 26.1301 5.33477 25.8754L14.7614 16.4487M20.5148 16.9354L25.6854 22.106C25.9401 22.352 26.1433 22.6463 26.283 22.9716C26.4228 23.297 26.4964 23.6469 26.4994 24.001C26.5025 24.355 26.435 24.7062 26.301 25.0339C26.1669 25.3616 25.9689 25.6594 25.7185 25.9097C25.4681 26.1601 25.1704 26.3581 24.8426 26.4922C24.5149 26.6263 24.1638 26.6938 23.8097 26.6907C23.4556 26.6876 23.1057 26.6141 22.7804 26.4743C22.455 26.3345 22.1608 26.1314 21.9148 25.8767L13.6361 17.5994M6.5681 6.40736L3.73744 7.3487L0.910768 2.63536L2.7961 0.750031L7.51077 3.57803L6.5681 6.40736ZM6.5681 6.40736L10.3414 10.1807"
+                    stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" stroke="#1B1B1B"/>
+                <path d="M10.9908 12.678C9.86545 9.80735 10.0854 6.04069 12.4054 3.72069C14.7254 1.40069 19.0054 0.892687 21.3614 2.30735L17.3081 6.36069L16.9308 10.5087L21.0788 10.1327L25.1321 6.07802C26.5481 8.43535 26.0388 12.7154 23.7188 15.034C21.3988 17.354 17.6334 17.574 14.7628 16.4487"
+                    stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" stroke="#1B1B1B"/>
+            </svg>
+
+        </a>
+
+
+        <!-- Document icon: supplied SVG -->
+        <a href="job-details.html" class="nav-icon-item" aria-label="Jobs">
+
+            <svg width="22" height="28" viewBox="0 0 22 28" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.33333 1H13L21 9V23C21 23.8841 20.6488 24.7319 20.0237 25.357C19.3986 25.9821 18.5507 26.3333 17.6667 26.3333H4.33333C3.44928 26.3333 2.60143 25.9821 1.97631 25.357C1.35119 24.7319 1 23.8841 1 23V4.33333C1 3.44928 1.35119 2.60143 1.97631 1.97631C2.60143 1.35119 3.44928 1 4.33333 1Z"
+                    stroke-width="2" stroke-miterlimit="3.5"
+                    stroke-linecap="square" stroke="#1B1B1B"/>
+                <path d="M13 1V6.33333C13 7.04058 13.281 7.71885 13.781 8.21895C14.2811 8.71905 14.9594 9 15.6667 9H21M10.3333 12.3333H17M10.3333 17.6667H17M10.3333 23H14.3333M5 11.3333H7V13.3333H5V11.3333ZM5 16.6667H7V18.6667H5V16.6667ZM5 22H7V24H5V22Z"
+                    stroke-width="2" stroke-miterlimit="3.5"
+                    stroke-linecap="square" stroke="#1B1B1B"/>
+            </svg>
+
+        </a>
+
+
+        <!-- Profile icon: supplied SVG -->
+        <a href="technician-profile.html" class="nav-icon-item" aria-label="Profile">
+
+            <svg width="20" height="28" viewBox="0 0 20 28" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.77417 12.5151C9.64083 12.5018 9.48083 12.5018 9.33417 12.5151C7.80377 12.4632 6.35369 11.8176 5.29101 10.7151C4.22832 9.61257 3.63649 8.13973 3.64083 6.60846C3.64083 3.3418 6.28083 0.688462 9.56083 0.688462C10.3374 0.674454 11.1091 0.813537 11.8319 1.09777C12.5547 1.382 13.2144 1.80581 13.7734 2.34501C14.3324 2.88421 14.7798 3.52824 15.0899 4.24031C15.4 4.95239 15.5668 5.71858 15.5808 6.49513C15.5948 7.27168 15.4558 8.04338 15.1715 8.76618C14.8873 9.48898 14.4635 10.1487 13.9243 10.7077C13.3851 11.2667 12.7411 11.7141 12.029 12.0242C11.3169 12.3343 10.5507 12.5011 9.77417 12.5151ZM3.1075 17.4351C-0.119167 19.5951 -0.119167 23.1151 3.1075 25.2618C6.77417 27.7151 12.7875 27.7151 16.4542 25.2618C19.6808 23.1018 19.6808 19.5818 16.4542 17.4351C12.8008 14.9951 6.7875 14.9951 3.1075 17.4351Z"
+                    stroke-width="1.375" stroke-linecap="round"
+                    stroke-linejoin="round" stroke="#1B1B1B"/>
+            </svg>
+
+        </a>
+
+    </nav>
+
+
+    <!-- External JavaScript -->
+    <script src="../Javascript/T.dashboard.js"></script>
+
+</body>
+</html>
