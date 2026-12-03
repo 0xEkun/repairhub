@@ -1,0 +1,292 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #EEF0F9;
+  color: #171717;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 276px;
+  min-height: 100vh;
+  background: #DDE1F0;
+  padding: 38px 40px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 78px;
+  white-space: nowrap;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  background: #1949E8;
+  color: white;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  color: #171717;
+  text-decoration: none;
+  font-size: 17px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.nav-link.active {
+  background: #1949E8;
+  color: white;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-icon svg {
+  display: block;
+  max-width: 30px;
+  max-height: 28px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-header {
+  height: 90px;
+  background: #DDE1F0;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.top-header p {
+  font-size: 14px;
+}
+
+.page-content {
+  padding: 56px 18px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.page-heading {
+  margin-bottom: 186px;
+}
+
+.page-heading h1 {
+  font-size: 27px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.page-heading p {
+  font-size: 15px;
+}
+
+/* CONTENT CARDS */
+.content-card {
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 13px;
+  padding: 17px 19px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.07);
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.section-heading p {
+  font-size: 12px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 5px;
+  background: #DDE1F0;
+  border-radius: 7px;
+  margin-bottom: 13px;
+}
+
+.tab-button {
+  border: none;
+  background: transparent;
+  padding: 7px 9px;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.tab-button.active {
+  background: white;
+}
+
+/* TABLES */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 11px 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+th {
+  font-weight: 500;
+}
+
+td {
+  font-weight: 400;
+}
+
+/* BUTTONS */
+.action-button {
+  background: white;
+  border: 1px solid #D8D8D8;
+  border-radius: 9px;
+  padding: 4px 9px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.action-button:hover {
+  background: #F0F3FF;
+  border-color: #1949E8;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 220px;
+    padding: 30px 20px;
+  }
+
+  .page-heading {
+    margin-bottom: 100px;
+  }
+
+  .page-content {
+    padding: 40px 18px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .brand {
+    margin-bottom: 18px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .nav-icon {
+    font-size: 16px;
+  }
+
+  .top-header {
+    height: 55px;
+    padding: 0 16px;
+  }
+
+  .page-content {
+    padding: 30px 12px;
+  }
+
+  .page-heading {
+    margin-bottom: 55px;
+  }
+
+  .page-heading h1 {
+    font-size: 22px;
+  }
+
+  .content-card {
+    padding: 15px 12px;
+  }
+
+  th,
+  td {
+    padding: 10px 12px 10px 0;
+    font-size: 12px;
+  }
+}
