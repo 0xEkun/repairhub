@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confirm Code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="card">
+      <h1 class="card-heading">Enter Verification Code</h1>
+      <p class="card-subtitle">
+        Please, verify by entering the code sent to your mobile number
+      </p>
+
+      <form id="confirm-form">
+        <div class="otp-display">
+          <span class="otp-digit"></span>
+          <span class="otp-digit"></span>
+          <span class="otp-digit"></span>
+          <span class="otp-digit"></span>
+        </div>
+
+        <button type="submit" class="verify-button" id="verify-button">
+          Verify
+        </button>
+      </form>
+
+      <p class="resend-text">
+        Did not receive code?
+        <button type="button" class="resend-link" id="resend-button">Resend</button>
+      </p>
+
+      <p class="message" id="message"></p>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="verify-confirm.js"></script>
+  </body>
+</html>
