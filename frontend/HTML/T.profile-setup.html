@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technician Profile Setup | RepairHub</title>
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../CSS/T.profile-setup.css">
+</head>
+
+<body class="min-h-screen">
+
+    <main class="profile-container w-full min-h-screen">
+
+        <!-- Back Navigation -->
+        <button
+            type="button"
+            class="back-button flex items-center"
+            id="backButton"
+            aria-label="Go back"
+        >
+            <!-- Exact Figma Back Arrow SVG -->
+            <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M7 13L1 7L7 1M1 7H15"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="#1B1B1B"
+                />
+            </svg>
+        </button>
+
+        <!-- Profile Setup Content -->
+        <section class="profile-content w-full">
+
+            <!-- Heading -->
+            <div class="profile-heading text-left">
+                <h1>Set Up Your Profile</h1>
+                <p>
+                    Keep your customer-facing details current so the right repair requests reach you.
+                </p>
+            </div>
+
+            <!-- Profile Form -->
+            <form id="profileForm" class="w-full">
+
+                <!-- Full Name -->
+                <div class="form-group w-full">
+                    <label for="fullName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Emeka Okafor"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <!-- Phone Number -->
+                <div class="form-group w-full">
+                    <label for="phoneNumber">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phoneNumber"
+                        name="phoneNumber"
+                        placeholder="+234 81 234 546 67"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-group w-full">
+                    <label for="emailAddress">Email address</label>
+
+                    <input
+                        type="email"
+                        id="emailAddress"
+                        name="emailAddress"
+                        placeholder="emekaokafor@gmail.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <!-- Primary Category -->
+                <div class="form-group w-full">
+                    <label for="primaryCategory">Primary Category</label>
+
+                    <div class="select-wrapper w-full">
+                        <select
+                            id="primaryCategory"
+                            name="primaryCategory"
+                            required
+                        >
+                            <option value="Phones & Tablets">Phones &amp; Tablets</option>
+                            <option value="Computers & Laptops">Computers &amp; Laptops</option>
+                            <option value="Home Appliances">Home Appliances</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Service Area -->
+                <div class="form-group w-full">
+                    <label for="serviceArea">Service Area</label>
+
+                    <div class="select-wrapper w-full">
+                        <select
+                            id="serviceArea"
+                            name="serviceArea"
+                            required
+                        >
+                            <option value="Ajah, Lagos">Ajah, Lagos</option>
+                            <option value="Lekki, Lagos">Lekki, Lagos</option>
+                            <option value="Victoria Island, Lagos">Victoria Island, Lagos</option>
+                            <option value="Ikeja, Lagos">Ikeja, Lagos</option>
+                            <option value="Surulere, Lagos">Surulere, Lagos</option>
+                            <option value="Yaba, Lagos">Yaba, Lagos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- KYC Section -->
+                <div class="kyc-section w-full">
+
+                    <h2>KYC</h2>
+
+                    <p>Upload a government approved identification card</p>
+
+                    <!-- Upload Area -->
+                    <label for="kycUpload" class="upload-area w-full">
+
+                        <!-- Exact Figma Upload SVG -->
+                        <svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M6.14062 3.69772H7.87266V11.6266C7.87266 11.7298 7.95703 11.8141 8.06016 11.8141H9.46641C9.56953 11.8141 9.65391 11.7298 9.65391 11.6266V3.69772H11.3906C11.5477 3.69772 11.6344 3.51725 11.5383 3.39538L8.91328 0.0719411C8.89574 0.0495307 8.87333 0.0314065 8.84775 0.0189421C8.82217 0.00647771 8.79408 0 8.76562 0C8.73717 0 8.70908 0.00647771 8.6835 0.0189421C8.65792 0.0314065 8.63551 0.0495307 8.61797 0.0719411L5.99297 3.39304C5.89688 3.51725 5.98359 3.69772 6.14062 3.69772ZM17.3438 10.9235H15.9375C15.8344 10.9235 15.75 11.0079 15.75 11.111V14.7204H1.78125V11.111C1.78125 11.0079 1.69687 10.9235 1.59375 10.9235H0.1875C0.084375 10.9235 0 11.0079 0 11.111V15.7516C0 16.1665 0.335156 16.5016 0.75 16.5016H16.7812C17.1961 16.5016 17.5312 16.1665 17.5312 15.7516V11.111C17.5312 11.0079 17.4469 10.9235 17.3438 10.9235Z"
+                                fill="#1B1B1B"
+                            />
+                        </svg>
+
+                        <span id="uploadText">Upload photos</span>
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="kycUpload"
+                        name="kycUpload"
+                        accept="image/*,.pdf"
+                        multiple
+                    >
+
+                    <p
+                        class="upload-feedback"
+                        id="uploadFeedback"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+                <!-- Sign In Button -->
+                <button
+                    type="submit"
+                    class="submit-button w-full"
+                >
+                    Sign In
+                </button>
+
+                <p
+                    class="form-feedback"
+                    id="formFeedback"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="../Javascript/T.profile-setup.js" defer></script>
+
+</body>
+</html>
