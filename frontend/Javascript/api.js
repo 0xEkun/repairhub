@@ -1,12 +1,8 @@
-// ===== API settings =====
-// Change this to your backend's live URL
 const API_BASE_URL = "https://YOUR-BACKEND-URL/api/v1";
-
-// Set to false once the backend endpoints are ready
+// Set to false once the backend endpoints are read
 const USE_DEMO = true;
 const DEMO_CODE = "2580";
 
-// NOT IN THE API DOC YET. Confirm the real paths with the backend team.
 const ENDPOINTS = {
   verify: "/auth/phone/verify", // expected body: { code }
   resend: "/auth/phone/resend", // expected body: none
@@ -24,7 +20,6 @@ const ERROR_MESSAGES = {
 };
 
 async function apiRequest(path, body) {
-  // Demo mode: pretends to be the backend so you can test without it
   if (USE_DEMO) {
     await new Promise((resolve) => setTimeout(resolve, 800));
     if (path === ENDPOINTS.verify && body.code !== DEMO_CODE) {
