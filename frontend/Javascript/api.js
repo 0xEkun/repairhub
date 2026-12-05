@@ -1,5 +1,4 @@
 const API_BASE_URL = "https://YOUR-BACKEND-URL/api/v1";
-// Set to false once the backend endpoints are read
 const USE_DEMO = true;
 const DEMO_CODE = "2580";
 
