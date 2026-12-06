@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technician Verification | RepairHub</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../CSS/T.verify.css">
+</head>
+<body>
+
+    <main class="verification-container">
+
+        <!-- Back Navigation -->
+       
+        <button type="button" class="back-button" aria-label="Go back">
+            <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 13L1 7L7 1M1 7H15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+            </svg>
+        </button>
+
+    
+
+
+        <!-- Verification Content -->
+        <section class="verification-content">
+
+            <div class="verification-heading">
+                <h1>Enter Verification Code</h1>
+                <p>
+                    Please, verify by entering the code sent to your
+                    mobile number
+                </p>
+            </div>
+
+            <!-- Verification Form -->
+            <form id="verificationForm">
+
+                <div class="verification-inputs">
+                    <input type="text" class="code-input"
+                        inputmode="numeric" maxlength="1"
+                        aria-label="Verification digit 1" required>
+
+                    <input type="text" class="code-input"
+                        inputmode="numeric" maxlength="1"
+                        aria-label="Verification digit 2" required>
+
+                    <input type="text" class="code-input"
+                        inputmode="numeric" maxlength="1"
+                        aria-label="Verification digit 3" required>
+
+                    <input type="text" class="code-input"
+                        inputmode="numeric" maxlength="1"
+                        aria-label="Verification digit 4" required>
+                </div>
+
+                <button type="submit" class="verify-button">
+                    Verify
+                </button>
+
+            </form>
+
+            <!-- Resend Code -->
+            <p class="resend-text">
+                Did not receive code?
+                <button type="button" id="resendCode">
+                    Resend
+                </button>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- External JavaScript -->
+    <script src="../Javascript/T.verify.js" defer></script>
+
+</body>
+</html>

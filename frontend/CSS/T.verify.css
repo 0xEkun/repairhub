@@ -1,0 +1,146 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #F5F5FF;
+    color: #171717;
+    min-height: 100vh;
+}
+
+.verification-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 6%;
+}
+
+.back-button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: transparent;
+    color: #171717;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.verification-content {
+    width: 100%;
+    max-width: 440px;
+    margin: 105px auto 0;
+}
+
+.verification-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.verification-heading h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.verification-heading p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #5B5B5B;
+}
+
+.verification-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.code-input {
+    width: 65px;
+    height: 65px;
+    border: 1px solid #D9D9E5;
+    border-radius: 10px;
+    background: #FFFFFF;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 600;
+    outline: none;
+}
+
+.code-input:focus {
+    border-color: #033EFF;
+    box-shadow: 0 0 0 3px rgba(3, 62, 255, 0.1);
+}
+
+.verify-button {
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 8px;
+    background-color:  #FFFFFF;
+    color: #646464;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.verify-button:hover {
+    background-color: #022ECC;
+}
+
+.resend-text {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.resend-text button {
+    border: none;
+    background: transparent;
+    color: #1B1B1B;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .verification-container {
+        padding: 25px 20px;
+    }
+
+    .verification-content {
+        margin-top: 85px;
+    }
+
+    .verification-heading h1 {
+        font-size: 23px;
+    }
+
+    .verification-inputs {
+        gap: 12px;
+    }
+
+    .code-input {
+        width: 58px;
+        height: 58px;
+    }
+}
+
+
+/* ALIGN VERIFICATION HEADING AND DESCRIPTION TO THE LEFT */
+.verification-heading {
+    text-align: left !important;
+    width: 100%;
+    margin-left: 0;
+}
+
+.verification-heading h1,
+.verification-heading p {
+    text-align: left !important;
+}
+
