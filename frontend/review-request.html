@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepairHub – Review Request</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="review-request.css" />
+</head>
+<body class="bg-slate-200 min-h-screen flex items-center justify-center p-4 font-sans text-slate-900">
+
+  <main class="w-full max-w-md bg-[#F8FAFC] rounded-[2rem] shadow-md border border-slate-200/80 px-6 pt-6 pb-8">
+    
+    <!-- Top Header -->
+    <header class="relative flex items-center justify-center mb-7">
+      <button
+        id="backBtn"
+        type="button"
+        aria-label="Go back"
+        class="absolute left-0 p-1.5 text-slate-800 hover:text-blue-600 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+      </button>
+      <h1 class="text-lg font-bold text-slate-900 tracking-tight">Review request</h1>
+    </header>
+
+    <!-- Check Your Details -->
+    <section class="mb-6">
+      <h2 class="text-[15px] font-bold text-slate-900 mb-3">Check your details</h2>
+      <div class="w-full rounded-2xl border border-blue-500/80 bg-white/70 px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div class="text-blue-600 flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="7" y="3" width="10" height="18" rx="2" />
+              <line x1="11" y1="18" x2="13" y2="18" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p id="deviceName" class="text-sm font-bold text-slate-900 leading-snug">iPhone 13</p>
+            <p id="deviceCategory" class="text-xs text-slate-600 mt-0.5">Phones &amp; tablets</p>
+          </div>
+        </div>
+
+        <div class="text-blue-600 flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Problem -->
+    <section class="mb-6">
+      <h2 class="text-[15px] font-bold text-slate-900 mb-2.5">The Problem</h2>
+      <div class="w-full min-h-[112px] rounded-xl bg-slate-200/70 p-3.5">
+        <p id="problemDescription" class="text-[13px] text-slate-700 leading-relaxed">
+          The screen is cracked after a fall. Touch still works but there are black lines all over the screen
+        </p>
+      </div>
+    </section>
+
+    <!-- Photos Section with "Attach photo" -->
+    <section class="mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-[15px] font-bold text-slate-900">Photos</h2>
+        <span id="photoCount" class="text-xs text-slate-500">0/5 attached</span>
+      </div>
+
+      <!-- Hidden File Input -->
+      <input
+        id="photoInput"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+        class="hidden"
+      />
+
+      <!-- 2-Column Grid for Attached Photos + Attach Photo Card -->
+      <div id="photosGrid" class="grid grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- Service Mode -->
+    <section class="mb-5">
+      <h2 class="text-[15px] font-bold text-slate-900">Service Mode</h2>
+      <p id="serviceMode" class="text-sm text-slate-600 mt-1">Workshop drop off</p>
+    </section>
+
+    <!-- Area -->
+    <section class="mb-7">
+      <h2 class="text-[15px] font-bold text-slate-900">Area</h2>
+      <p id="serviceArea" class="text-sm text-slate-600 mt-1">Ajah, Lagos</p>
+    </section>
+
+    <!-- Primary Action Button -->
+    <button
+      id="continueQuotesBtn"
+      type="button"
+      class="w-full bg-[#1D4ED8] hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm py-3.5 rounded-xl shadow-sm transition mb-7"
+    >
+      Continue to Quotes
+    </button>
+
+    <!-- Bottom Pill Navigation -->
+    <nav aria-label="Bottom navigation" class="flex justify-center">
+      <div class="inline-flex items-center justify-between w-full max-w-[310px] bg-slate-200/80 border border-slate-300/70 rounded-full p-1.5">
+        <button
+          type="button"
+          data-nav="home"
+          class="nav-item flex items-center justify-center w-12 h-10 rounded-full text-slate-700 hover:text-slate-900 transition"
+          aria-label="Home"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-nav="repairs"
+          class="nav-item active flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D4ED8] text-white text-xs font-semibold shadow-sm transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
+          </svg>
+          <span>Repairs</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="profile"
+          class="nav-item flex items-center justify-center w-12 h-10 rounded-full text-slate-700 hover:text-slate-900 transition"
+          aria-label="Profile"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 7.5a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 19.5a7.5 7.5 0 0115 0" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Fullscreen Photo Preview Modal (Hidden cleanly until a photo is clicked) -->
+  <div id="photoModal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 items-center justify-center p-4">
+    <div class="relative max-w-sm w-full">
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="absolute -top-10 right-0 text-white text-sm font-semibold hover:underline"
+      >
+        Close ✕
+      </button>
+      <img id="modalImage" alt="Expanded repair photo" class="w-full rounded-2xl shadow-lg object-contain max-h-[75vh]" />
+    </div>
+  </div>
+
+  <script src="review-request.js"></script>
+</body>
+</html>
+
