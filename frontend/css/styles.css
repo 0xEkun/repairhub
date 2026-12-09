@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
+<<<<<<< HEAD
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --color-brand: #033EFF;
   --color-brand-dark: #022FD6;
 }
+=======
+  @theme {
+    --color-brand: #033EFF;
+    --color-brand-dark: #022ECC;
+    --font-sans: "Inter", system-ui, sans-serif;
+  }
+>>>>>>> bec649ab6686b9009a303111b2a66363182b6ad5
