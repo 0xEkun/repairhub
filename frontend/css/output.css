@@ -312,11 +312,16 @@
   .bottom-24 {
     bottom: calc(var(--spacing) * 24);
   }
+<<<<<<< Updated upstream
   .bottom-28 {
     bottom: calc(var(--spacing) * 28);
   }
   .left-0 {
     left: 0px;
+=======
+  .left-1 {
+    left: var(--spacing);
+>>>>>>> Stashed changes
   }
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
@@ -357,6 +362,9 @@
   .my-4 {
     margin-block: calc(var(--spacing) * 4);
   }
+  .mt-0 {
+    margin-top: 0px;
+  }
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
   }
@@ -393,6 +401,9 @@
   .mt-16 {
     margin-top: calc(var(--spacing) * 16);
   }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
   .mb-1\.5 {
     margin-bottom: calc(var(--spacing) * 1.5);
   }
@@ -405,6 +416,7 @@
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
   }
+<<<<<<< Updated upstream
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
   }
@@ -416,6 +428,10 @@
   }
   .mb-7 {
     margin-bottom: calc(var(--spacing) * 7);
+=======
+  .-ml-0 {
+    margin-left: 0px;
+>>>>>>> Stashed changes
   }
   .-ml-0\.5 {
     margin-left: calc(var(--spacing) * -0.5);
@@ -450,9 +466,12 @@
   .table {
     display: table;
   }
+<<<<<<< Updated upstream
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
+=======
+>>>>>>> Stashed changes
   .h-3 {
     height: calc(var(--spacing) * 3);
   }
@@ -540,11 +559,19 @@
   .min-h-screen {
     min-height: 100vh;
   }
+  .w-0 {
+    width: 0px;
+  }
   .w-0\.5 {
     width: calc(var(--spacing) * 0.5);
   }
+<<<<<<< Updated upstream
   .w-2 {
     width: calc(var(--spacing) * 2);
+=======
+  .w-3 {
+    width: calc(var(--spacing) * 3);
+>>>>>>> Stashed changes
   }
   .w-3\.5 {
     width: calc(var(--spacing) * 3.5);
@@ -639,14 +666,23 @@
   .flex-1 {
     flex: 1;
   }
+<<<<<<< Updated upstream
   .flex-shrink-0 {
     flex-shrink: 0;
+=======
+  .flex-shrink {
+    flex-shrink: 1;
+>>>>>>> Stashed changes
   }
   .shrink-0 {
     flex-shrink: 0;
   }
   .border-collapse {
     border-collapse: collapse;
+  }
+  .-translate-x-1 {
+    --tw-translate-x: calc(var(--spacing) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
@@ -668,6 +704,9 @@
   }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .resize {
+    resize: both;
   }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -702,9 +741,12 @@
   .justify-center {
     justify-content: center;
   }
+<<<<<<< Updated upstream
   .justify-end {
     justify-content: flex-end;
   }
+=======
+>>>>>>> Stashed changes
   .gap-1 {
     gap: var(--spacing);
   }
@@ -871,7 +913,23 @@
   .border-blue-500\/80 {
     border-color: color-mix(in srgb, oklch(62.3% 0.214 259.815) 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
+<<<<<<< Updated upstream
       border-color: color-mix(in oklab, var(--color-blue-500) 80%, transparent);
+=======
+      border-color: color-mix(in oklab, var(--color-brand) 20%, transparent);
+    }
+  }
+  .border-brand\/25 {
+    border-color: color-mix(in srgb, #033EFF 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-brand) 25%, transparent);
+    }
+  }
+  .border-brand\/50 {
+    border-color: color-mix(in srgb, #033EFF 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-brand) 50%, transparent);
+>>>>>>> Stashed changes
     }
   }
   .border-emerald-200 {
@@ -951,6 +1009,9 @@
   }
   .bg-amber-50 {
     background-color: var(--color-amber-50);
+  }
+  .bg-amber-500 {
+    background-color: var(--color-amber-500);
   }
   .bg-amber-500\/20 {
     background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 20%, transparent);
@@ -1048,12 +1109,15 @@
   .bg-white {
     background-color: var(--color-white);
   }
+<<<<<<< Updated upstream
   .bg-white\/70 {
     background-color: color-mix(in srgb, #fff 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-white) 70%, transparent);
     }
   }
+=======
+>>>>>>> Stashed changes
   .bg-white\/95 {
     background-color: color-mix(in srgb, #fff 95%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1110,6 +1174,9 @@
   .p-5 {
     padding: calc(var(--spacing) * 5);
   }
+  .px-0 {
+    padding-inline: 0px;
+  }
   .px-0\.5 {
     padding-inline: calc(var(--spacing) * 0.5);
   }
@@ -1137,6 +1204,9 @@
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
   }
+  .py-0 {
+    padding-block: 0px;
+  }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
   }
@@ -1161,8 +1231,13 @@
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
   }
+<<<<<<< Updated upstream
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
+=======
+  .pt-0 {
+    padding-top: 0px;
+>>>>>>> Stashed changes
   }
   .pt-0\.5 {
     padding-top: calc(var(--spacing) * 0.5);
@@ -1412,6 +1487,9 @@
   .uppercase {
     text-transform: uppercase;
   }
+  .underline {
+    text-decoration-line: underline;
+  }
   .antialiased {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -1464,6 +1542,10 @@
   }
   .backdrop-blur {
     --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .backdrop-filter {
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
@@ -2153,6 +2235,7 @@
   syntax: "*";
   inherits: false;
 }
+<<<<<<< Updated upstream
 @property --tw-duration {
   syntax: "*";
   inherits: false;
@@ -2172,6 +2255,8 @@
   inherits: false;
   initial-value: 1;
 }
+=======
+>>>>>>> Stashed changes
 @keyframes pulse {
   50% {
     opacity: 0.5;
@@ -2222,10 +2307,13 @@
       --tw-backdrop-opacity: initial;
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
+<<<<<<< Updated upstream
       --tw-duration: initial;
       --tw-scale-x: 1;
       --tw-scale-y: 1;
       --tw-scale-z: 1;
+=======
+>>>>>>> Stashed changes
     }
   }
 }
