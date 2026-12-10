@@ -1,422 +1,383 @@
+// RepairHub - Warranty claim review (admin)
 
-document.addEventListener("DOMContentLoaded", () => {
-  // =====================================
-  // REPAIRHUB ADMIN API CONFIGURATION
-  // =====================================
+// ---------- Settings ----------
+const USE_MOCK = true; // change to false to use the real backend
+const API_BASE_URL = "https://repairhub-backend-production-f8d0ba67.up.railway.app/api/v1";
+const LOGIN_PAGE = "login.html"; // where "Sign out" goes
+// Pages that exist. Menu links to other pages show "not built yet".
+const BUILT_PAGES = ["warranty-claim.html"];
+// Which claim to show: warranty-claim.html?id=abc
+let claimId = new URLSearchParams(location.search).get("id");
 
-  const API_BASE_URL =
-    window.REPAIRHUB_API_BASE_URL || "http://localhost:5000/api/v1";
+// ---------- Fake data (same shape as the real API) ----------
+// With USE_MOCK on, the page keeps the text already written in the HTML.
+const mockData = {
+  technician: { name: "Emeka Okafor", phone: "(no test number)" },
+};
+const mockNotifications = [
+  { id: "n1", type: "CLAIM_RESPONDED", readAt: null, createdAt: "2026-12-04T14:30:00Z" },
+  { id: "n2", type: "JOB_CANCELLED", readAt: null, createdAt: "2026-12-03T09:10:00Z" },
+  { id: "n3", type: "JOB_COMPLETED", readAt: "2026-12-02T08:00:00Z", createdAt: "2026-12-01T16:05:00Z" },
+];
+const mockUser = { fullName: "Admin (test)", email: "admin@repairhub.test" };
 
-  // Temporary token lookup.
-  // Confirm the exact storage key with the backend team.
-  function getAccessToken() {
-    return (
-      window.REPAIRHUB_ACCESS_TOKEN ||
-      localStorage.getItem("accessToken") ||
-      localStorage.getItem("access_token") ||
-      sessionStorage.getItem("accessToken") ||
-      sessionStorage.getItem("access_token")
-    );
+// ---------- Helpers ----------
+// Finds an element and adds a listener. If the element is missing from
+// the HTML, it warns in the Console instead of crashing the whole script.
+function on(selector, eventName, handler) {
+  const element = document.querySelector(selector);
+  if (!element) {
+    console.warn(`Not found in the HTML: ${selector}`);
+    return;
   }
+  element.addEventListener(eventName, handler);
+}
 
-  // =====================================
-  // API REQUEST HELPER
-  // =====================================
+const form = document.querySelector("#claim-form");
+const notes = document.querySelector("#notes");
+const resolution = document.querySelector("#resolution");
+const saveButton = form.querySelector('[type="submit"]');
+const toast = document.querySelector("#toast");
 
-  async function apiRequest(endpoint, options = {}) {
-    const token = getAccessToken();
-
-    if (!token) {
-      throw new Error(
-        "No access token found. Please sign in or configure the admin token."
-      );
-    }
-
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-        ...options.headers
-      }
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok || result.success === false) {
-      throw new Error(
-        result.error?.message ||
-        result.message ||
-        `Request failed (${response.status})`
-      );
-    }
-
-    return result.data ?? result;
+let toastTimer;
+function showMessage(text) {
+  clearTimeout(toastTimer);
+  toast.textContent = text;
+  toast.hidden = !text;
+  if (text) {
+    toastTimer = setTimeout(() => (toast.hidden = true), 5000);
   }
+}
 
-  function showError(message) {
-    alert(message);
-  }
+function formatDate(value) {
+  if (!value) return "Not available";
+  return new Date(value).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Africa/Lagos",
+  });
+}
 
-  function formatDate(dateValue) {
-    if (!dateValue) return "-";
-
-    const date = new Date(dateValue);
-
-    if (Number.isNaN(date.getTime())) return "-";
-
-    return date.toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "short"
-    });
-  }
-
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => {
-      const entities = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      };
-
-      return entities[character];
-    });
-  }
-
-  // =====================================
-  // VERIFICATION QUEUE
-  // =====================================
-
-  const verificationTable =
-    document.getElementById("verificationTable");
-
-  const verificationTabs =
-    document.querySelectorAll("[data-tab]");
-
-  let currentVerificationStatus = "PENDING";
-
-  async function loadVerifications(status = "PENDING") {
-    if (!verificationTable) return;
-
-    currentVerificationStatus = status;
-
-    verificationTable.innerHTML = `
-      <tr>
-        <td colspan="6">Loading verification records...</td>
-      </tr>
-    `;
-
-    try {
-      const data = await apiRequest(
-        `/admin/verifications?status=${status}&page=1&limit=10`
-      );
-
-      const technicians = data.items || [];
-
-      if (technicians.length === 0) {
-        verificationTable.innerHTML = `
-          <tr>
-            <td colspan="6">No verification records found.</td>
-          </tr>
-        `;
-        return;
-      }
-
-      verificationTable.innerHTML = technicians.map(technician => {
-        const technicianId = escapeHTML(technician.technicianId);
-
-        const documentCount = Array.isArray(technician.documents)
-          ? technician.documents.length
-          : 0;
-
-        return `
-          <tr>
-            <td>${escapeHTML(technician.name)}</td>
-            <td>-</td>
-            <td>${escapeHTML(technician.workshopAddress || "-")}</td>
-            <td>${formatDate(technician.submittedAt)}</td>
-            <td>${escapeHTML(status)}</td>
-            <td>
-              <button
-                class="action-button"
-                type="button"
-                data-review-technician="${technicianId}"
-              >
-                Open Review
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-    } catch (error) {
-      verificationTable.innerHTML = `
-        <tr>
-          <td colspan="6">${escapeHTML(error.message)}</td>
-        </tr>
-      `;
-    }
-  }
-
-  verificationTabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      verificationTabs.forEach(item =>
-        item.classList.remove("active")
-      );
-
-      tab.classList.add("active");
-
-      const status =
-        tab.dataset.tab === "reviewed" ? "APPROVED" : "PENDING";
-
-      loadVerifications(status);
-    });
+// ---------- One function for every API call ----------
+async function api(path, options = {}) {
+  const response = await fetch(BASE_URL + path, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+    },
   });
 
-  // =====================================
-  // REVIEW INDIVIDUAL TECHNICIAN
-  // =====================================
+  if (response.status === 401) {
+    throw new Error("Please log in again.");
+  }
 
-  async function reviewTechnician(technicianId) {
-    try {
-      const data = await apiRequest(
-        `/admin/verifications/${encodeURIComponent(technicianId)}`
-      );
+  const result = await response.json();
+  if (!result.success) {
+    throw new Error(result.error.message);
+  }
+  return result.data;
+}
 
-      const technician = data.technician || {};
-      const documents = data.documents || [];
-
-      const documentDetails = documents.map(document => {
-        return `${document.type}: ${document.url}`;
-      }).join("\n");
-
-      const details = [
-        `Name: ${technician.name || "-"}`,
-        `Email: ${technician.email || "-"}`,
-        `Phone: ${technician.phone || "-"}`,
-        `Workshop: ${technician.workshopAddress || "-"}`,
-        `Categories: ${(technician.categories || []).join(", ") || "-"}`,
-        `Service areas: ${(technician.serviceAreas || []).join(", ") || "-"}`,
-        "",
-        "Verification documents:",
-        documentDetails || "No documents returned."
-      ].join("\n");
-
-      alert(details);
-
-      const action = prompt(
-        "Enter APPROVE, REJECT, or CANCEL:"
-      );
-
-      if (!action || action.toUpperCase() === "CANCEL") {
-        return;
-      }
-
-      if (action.toUpperCase() === "APPROVE") {
-        const note = prompt("Optional approval note:") || "";
-
-        await apiRequest(
-          `/admin/verifications/${encodeURIComponent(technicianId)}/approve`,
-          {
-            method: "POST",
-            body: JSON.stringify({ note })
-          }
-        );
-
-        alert("Technician approved successfully.");
-        loadVerifications(currentVerificationStatus);
-        return;
-      }
-
-      if (action.toUpperCase() === "REJECT") {
-        const reason = prompt("Enter the rejection reason:");
-
-        if (!reason || !reason.trim()) {
-          alert("A rejection reason is required.");
-          return;
-        }
-
-        await apiRequest(
-          `/admin/verifications/${encodeURIComponent(technicianId)}/reject`,
-          {
-            method: "POST",
-            body: JSON.stringify({ reason: reason.trim() })
-          }
-        );
-
-        alert("Technician rejected successfully.");
-        loadVerifications(currentVerificationStatus);
-        return;
-      }
-
-      alert("Invalid action. Enter APPROVE, REJECT, or CANCEL.");
-
-    } catch (error) {
-      showError(error.message);
+// ---------- Menu links (Overview, Verifications, Warranty Claims, Activity) ----------
+document.querySelectorAll("[data-nav]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const page = link.getAttribute("href");
+    if (link.getAttribute("aria-current") === "page") {
+      event.preventDefault(); // already here
+    } else if (!BUILT_PAGES.includes(page)) {
+      event.preventDefault();
+      showMessage(`${link.dataset.nav} is not built yet.`);
     }
-  }
-
-  if (verificationTable) {
-    verificationTable.addEventListener("click", event => {
-      const button = event.target.closest("[data-review-technician]");
-
-      if (!button) return;
-
-      reviewTechnician(button.dataset.reviewTechnician);
-    });
-  }
-
-  // =====================================
-  // WARRANTY CLAIMS QUEUE
-  // =====================================
-
-  const claimsTable = document.querySelector(
-    ".content-card:not(.verification-card) .table-wrapper tbody"
-  );
-
-  // The selector above may match the first non-verification card.
-  // Find the claims table specifically by its heading.
-  function getClaimsTable() {
-    const cards = document.querySelectorAll(".content-card");
-
-    for (const card of cards) {
-      const heading = card.querySelector("h2");
-
-      if (heading?.textContent.trim() === "Warranty Claims") {
-        return card.querySelector("tbody");
-      }
-    }
-
-    return null;
-  }
-
-  const warrantyClaimsTable = getClaimsTable();
-
-  async function loadWarrantyClaims() {
-    if (!warrantyClaimsTable) return;
-
-    warrantyClaimsTable.innerHTML = `
-      <tr>
-        <td colspan="3">Loading warranty claims...</td>
-      </tr>
-    `;
-
-    try {
-      const data = await apiRequest(
-        "/admin/claims?queue=escalated&page=1&limit=10"
-      );
-
-      const claims = data.items || [];
-
-      if (claims.length === 0) {
-        warrantyClaimsTable.innerHTML = `
-          <tr>
-            <td colspan="3">No escalated claims found.</td>
-          </tr>
-        `;
-        return;
-      }
-
-      warrantyClaimsTable.innerHTML = claims.map(claim => {
-        const reason = claim.escalatedBecause === "DECLINED"
-          ? "Technician declined"
-          : claim.escalatedBecause === "NO_RESPONSE_24H"
-            ? "Technician has not replied"
-            : "Claim awaiting review";
-
-        return `
-          <tr>
-            <td>Claim #${escapeHTML(claim.claimId)}</td>
-            <td>${escapeHTML(reason)}</td>
-            <td>
-              <button
-                class="action-button"
-                type="button"
-                data-review-claim="${escapeHTML(claim.claimId)}"
-              >
-                Review Claim
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-    } catch (error) {
-      warrantyClaimsTable.innerHTML = `
-        <tr>
-          <td colspan="3">${escapeHTML(error.message)}</td>
-        </tr>
-      `;
-    }
-  }
-
-  // =====================================
-  // REVIEW INDIVIDUAL CLAIM
-  // =====================================
-
-  async function reviewClaim(claimId) {
-    try {
-      const data = await apiRequest(
-        `/admin/claims/${encodeURIComponent(claimId)}`
-      );
-
-      const claim = data.claim || {};
-      const job = data.job || {};
-      const customer = data.customer || {};
-      const technician = data.technician || {};
-
-      const details = [
-        `Claim ID: ${claim.id || claimId}`,
-        `Claim status: ${claim.status || "-"}`,
-        `Job ID: ${job.id || "-"}`,
-        `Customer: ${customer.name || "-"}`,
-        `Customer phone: ${customer.phone || "-"}`,
-        `Technician: ${technician.name || "-"}`,
-        `Technician phone: ${technician.phone || "-"}`,
-        "",
-        "Claim details:",
-        JSON.stringify(claim, null, 2),
-        "",
-        "Job details:",
-        JSON.stringify(job, null, 2)
-      ].join("\n");
-
-      alert(details);
-
-      alert(
-        "Claim details loaded. The resolution form will be connected once the backend team confirms the accepted outcome values."
-      );
-
-    } catch (error) {
-      showError(error.message);
-    }
-  }
-
-  if (warrantyClaimsTable) {
-    warrantyClaimsTable.addEventListener("click", event => {
-      const button = event.target.closest("[data-review-claim]");
-
-      if (!button) return;
-
-      reviewClaim(button.dataset.reviewClaim);
-    });
-  }
-
-  // =====================================
-  // RECENT ACTIVITY - TEMPORARY DEMO DATA
-  // =====================================
-
-  // No recent activity endpoint has been confirmed.
-  // Keep the HTML sample records until the backend team
-  // provides the correct endpoint and response structure.
-
-  // =====================================
-  // INITIAL PAGE LOAD
-  // =====================================
-
-  loadVerifications("PENDING");
-  loadWarrantyClaims();
-
+    // otherwise the browser opens the page
+  });
 });
+
+// ---------- Header dropdowns: search, bell, account ----------
+const panels = [
+  { button: "#search-button", panel: "#search-panel" },
+  { button: "#bell-button", panel: "#bell-panel" },
+  { button: "#account-button", panel: "#account-panel" },
+].map((item) => ({
+  button: document.querySelector(item.button),
+  panel: document.querySelector(item.panel),
+}));
+
+function closePanels() {
+  panels.forEach(({ button, panel }) => {
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+  });
+}
+
+function togglePanel(chosen) {
+  const wasOpen = !chosen.panel.hidden;
+  closePanels(); // only one open at a time
+  if (!wasOpen) {
+    chosen.panel.hidden = false;
+    chosen.button.setAttribute("aria-expanded", "true");
+  }
+  return !wasOpen;
+}
+
+panels.forEach((item) => {
+  item.button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const opened = togglePanel(item);
+    if (opened && item.panel.id === "search-panel") {
+      document.querySelector("#search-input").focus();
+    }
+    if (opened && item.panel.id === "bell-panel") {
+      loadNotifications();
+    }
+  });
+  item.panel.addEventListener("click", (event) => event.stopPropagation());
+});
+
+document.addEventListener("click", closePanels); // click anywhere else
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closePanels();
+});
+
+// ---------- Search: opens a claim by its ID ----------
+// The API has no search endpoint, so this opens warranty-claim.html?id=...
+on("#search-panel", "submit", (event) => {
+  event.preventDefault();
+  const id = document.querySelector("#search-input").value.trim();
+  if (!id) {
+    showMessage("Type a claim ID first.");
+    return;
+  }
+  if (USE_MOCK) {
+    showMessage(`Test mode: would open claim ${id}.`);
+    return;
+  }
+  location.href = `warranty-claim.html?id=${encodeURIComponent(id)}`;
+});
+
+// ---------- Bell: GET /notifications?unread=true ----------
+const bellBadge = document.querySelector("#bell-badge");
+const notificationList = document.querySelector("#notification-list");
+
+function describeType(type) {
+  const text = type.replaceAll("_", " ").toLowerCase();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function showNotifications(items, unreadCount) {
+  bellBadge.textContent = unreadCount;
+  bellBadge.hidden = unreadCount === 0;
+  notificationList.replaceChildren();
+
+  if (items.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "px-4 py-6 text-center text-sm text-muted";
+    empty.textContent = "No new notifications.";
+    notificationList.append(empty);
+    return;
+  }
+
+  items.forEach((item) => {
+    const row = document.createElement("li");
+    row.className = "border-b border-line px-4 py-3 last:border-b-0";
+    const title = document.createElement("p");
+    title.className = item.readAt ? "text-sm" : "text-sm font-medium";
+    title.textContent = describeType(item.type);
+    const when = document.createElement("p");
+    when.className = "mt-1 text-xs text-muted";
+    when.textContent = formatDate(item.createdAt);
+    row.append(title, when);
+    notificationList.append(row);
+  });
+}
+
+async function loadNotifications() {
+  if (USE_MOCK) {
+    const unread = mockNotifications.filter((item) => !item.readAt).length;
+    showNotifications(mockNotifications, unread);
+    return;
+  }
+  try {
+    const result = await api("/notifications?unread=true&limit=10");
+    showNotifications(result.items, result.meta.unreadCount);
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+// POST /notifications/read-all
+on("#mark-all-read", "click", async () => {
+  try {
+    if (USE_MOCK) {
+      mockNotifications.forEach((item) => (item.readAt = item.readAt || new Date().toISOString()));
+    } else {
+      await api("/notifications/read-all", { method: "POST" });
+    }
+    showNotifications([], 0);
+  } catch (error) {
+    showMessage(error.message);
+  }
+});
+
+// ---------- Account (the D circle): GET /auth/me ----------
+async function loadAccount() {
+  try {
+    const user = USE_MOCK ? mockUser : (await api("/auth/me")).user;
+    document.querySelector("#account-name").textContent = user.fullName;
+    document.querySelector("#account-email").textContent = user.email;
+    if (!USE_MOCK) {
+      document.querySelector("#account-button").textContent = user.fullName.charAt(0).toUpperCase();
+    }
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+on("#sign-out", "click", () => {
+  localStorage.removeItem("accessToken");
+  if (USE_MOCK) {
+    showMessage("Test mode: you would go to the login page now.");
+    closePanels();
+    return;
+  }
+  location.href = LOGIN_PAGE;
+});
+
+// ---------- Show the claim data on the page ----------
+let data = null;
+
+function setText(name, text) {
+  document.querySelector(`[data-field="${name}"]`).textContent = text;
+}
+
+function showClaim({ claim, job, events, customer, technician }) {
+  const device = [job.deviceBrand, job.deviceModel].filter(Boolean).join(" ");
+  setText("device", device || "Device");
+  setText("customer", `Customer ${customer.name}`);
+  setText("technician", technician.name);
+  setText("completed", formatDate(job.completedAt));
+  setText("warranty", `${job.warrantyDays}-day warranty`);
+  setText("opened", formatDate(claim.createdAt));
+  setText("job", `Job ${job.id} - Total ???${job.total.toLocaleString("en-NG")}`);
+  setText("description", claim.description);
+  setText("reply", `Claim status: ${claim.status}. Respond by ${formatDate(claim.respondBy)}`);
+
+  // Was the claim opened before the warranty ended?
+  const covered = new Date(claim.createdAt) <= new Date(job.warrantyEndsAt);
+  setText("coverage", covered ? "Warranty coverage appears active" : "Warranty appears expired");
+  setText("coverage-detail", `Warranty ends ${formatDate(job.warrantyEndsAt)}.`);
+
+  const image = document.querySelector("#evidence");
+  if (claim.photos.length > 0) {
+    image.src = claim.photos[0].url;
+  } else {
+    image.removeAttribute("src");
+    image.alt = "No photo uploaded";
+  }
+
+  const timeline = document.querySelector("#timeline");
+  timeline.replaceChildren(); // remove the sample timeline
+  events.forEach((item) => {
+    const row = document.createElement("li");
+    const time = document.createElement("time");
+    time.className = "block text-xl font-medium";
+    time.textContent = formatDate(item.createdAt);
+    const text = document.createElement("p");
+    text.className = "mt-2 text-muted";
+    text.textContent = item.note || item.toStatus || item.type;
+    row.append(time, text);
+    timeline.append(row);
+  });
+}
+
+// ---------- Load: GET /admin/claims/:id ----------
+async function loadClaim() {
+  if (USE_MOCK) {
+    data = mockData;
+    return;
+  }
+
+  saveButton.disabled = true; // no saving until the claim has loaded
+  showMessage("Loading...");
+
+  try {
+    // No id in the address bar? Take the first claim in the admin queue
+    if (!claimId) {
+      const list = await api("/admin/claims?queue=all");
+      if (list.items.length === 0) {
+        showMessage("There are no claims yet.");
+        return;
+      }
+      claimId = list.items[0].claimId;
+    }
+
+    data = await api(`/admin/claims/${claimId}`);
+    console.log("Claim data:", data);
+    showClaim(data);
+    saveButton.disabled = false;
+    showMessage("");
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+// ---------- Save: POST /admin/claims/:id/resolve ----------
+on("#claim-form", "submit", async (event) => {
+  event.preventDefault();
+
+  if (resolution.value === "pending") {
+    showMessage("Choose Approved or Rejected first.");
+    return;
+  }
+
+  // The API requires both an outcome and a reason
+  const decision = {
+    outcome: resolution.options[resolution.selectedIndex].text,
+    reason: notes.value.trim(),
+  };
+
+  if (!decision.reason) {
+    showMessage("Write a reason in the notes box.");
+    return;
+  }
+
+  saveButton.disabled = true; // stops double clicks
+  showMessage("Saving...");
+
+  try {
+    if (USE_MOCK) {
+      console.log("Would send:", decision);
+      showMessage("Decision saved (test only).");
+    } else {
+      await api(`/admin/claims/${claimId}/resolve`, {
+        method: "POST",
+        body: JSON.stringify(decision),
+      });
+      showMessage("Decision saved.");
+    }
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+// ---------- Other buttons ----------
+on("#contact-technician", "click", () => {
+  if (data) {
+    showMessage(`${data.technician.name}: ${data.technician.phone}`);
+  } else {
+    showMessage("The claim has not loaded.");
+  }
+});
+
+on("#assign-follow-up", "click", () => {
+  showMessage("There is no follow-up endpoint yet.");
+});
+
+loadClaim();
+loadAccount();
+loadNotifications();
