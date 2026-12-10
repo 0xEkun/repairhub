@@ -1,771 +1,644 @@
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("RepairHub Technician Dashboard is connected!");
 
-  const API_BASE_URL = (window.REPAIRHUB_API_BASE_URL || "http://localhost:5000/api/v1").replace(/\/$/, "");
-  const ACTIVE_STATUSES = ["BOOKED", "DIAGNOSED", "PARTS_ORDERED", "REPAIRING", "AWAITING_APPROVAL", "READY"];
-  const PAGE_LIMIT = 20;
-  const tokenKeys = ["accessToken", "access_token", "repairhubAccessToken", "repairhub_access_token", "repairhub_token", "authToken", "token"];
-
-  function getToken() {
-    if (window.REPAIRHUB_ACCESS_TOKEN) return window.REPAIRHUB_ACCESS_TOKEN;
-
-    for (const key of tokenKeys) {
-      try {
-        const token = localStorage.getItem(key) || sessionStorage.getItem(key);
-        if (token) return token;
-      } catch (error) {
-        console.warn("Could not read the access token:", error);
-        return null;
-      }
-    }
-
-    return null;
-  }
-
-  const accessToken = getToken();
-  const now = Date.now();
-
-  // mock data follows the API response structures
-  const mock = {
-    me: {
-      user: {
-        id: "tech-001",
-        role: "TECHNICIAN",
-        email: "emeka@example.com",
-        fullName: "Emeka",
-        phone: "+2348012345678",
-        createdAt: new Date(now - 30 * 86400000).toISOString()
-      },
-      technician: {
-        workshopAddress: "Yaba, Lagos",
-        categories: [{ id: "category-phones", name: "Phones and tablets", slug: "phones-tablets" }],
-        serviceAreas: [{ id: "area-yaba", name: "Yaba", city: "Lagos" }],
-        brands: ["Apple", "Samsung"],
-        verificationStatus: "APPROVED",
-        rejectionReason: null,
-        documents: []
-      }
-    },
-
-    requests: {
-      items: [
-        {
-          id: "request-001",
-          category: { id: "category-phones", name: "Phones and tablets", slug: "phones-tablets" },
-          serviceArea: { id: "area-ajah", name: "Ajah", city: "Lagos" },
-          deviceBrand: "iPhone",
-          deviceModel: "13",
-          description: "Cracked screen",
-          serviceMode: "HOME_VISIT",
-          preferredTime: null,
-          photos: [],
-          quoteDeadline: new Date(now + 36 * 3600000).toISOString(),
-          myQuote: null,
-          createdAt: new Date(now - 12 * 60000).toISOString()
-        },
-        {
-          id: "request-002",
-          category: { id: "category-appliances", name: "Home appliances", slug: "home-appliances" },
-          serviceArea: { id: "area-lekki", name: "Lekki", city: "Lagos" },
-          deviceBrand: "Samsung",
-          deviceModel: "Washing machine",
-          description: "Not draining",
-          serviceMode: "HOME_VISIT",
-          preferredTime: null,
-          photos: [],
-          quoteDeadline: new Date(now + 35 * 3600000).toISOString(),
-          myQuote: null,
-          createdAt: new Date(now - 38 * 60000).toISOString()
-        },
-        {
-          id: "request-003",
-          category: { id: "category-computers", name: "Laptops and computers", slug: "laptops-computers" },
-          serviceArea: { id: "area-ikeja", name: "Ikeja", city: "Lagos" },
-          deviceBrand: "HP",
-          deviceModel: "Laptop",
-          description: "Screen replacement",
-          serviceMode: "DROP_OFF",
-          preferredTime: null,
-          photos: [],
-          quoteDeadline: new Date(now + 34 * 3600000).toISOString(),
-          myQuote: null,
-          createdAt: new Date(now - 45 * 60000).toISOString()
-        },
-        {
-          id: "request-004",
-          category: { id: "category-phones", name: "Phones and tablets", slug: "phones-tablets" },
-          serviceArea: { id: "area-yaba", name: "Yaba", city: "Lagos" },
-          deviceBrand: "Tecno",
-          deviceModel: "Camon",
-          description: "Charging problem",
-          serviceMode: "DROP_OFF",
-          preferredTime: null,
-          photos: [],
-          quoteDeadline: new Date(now + 33 * 3600000).toISOString(),
-          myQuote: null,
-          createdAt: new Date(now - 60 * 60000).toISOString()
-        },
-        {
-          id: "request-005",
-          category: { id: "category-appliances", name: "Home appliances", slug: "home-appliances" },
-          serviceArea: { id: "area-surulere", name: "Surulere", city: "Lagos" },
-          deviceBrand: "LG",
-          deviceModel: "Refrigerator",
-          description: "Not cooling",
-          serviceMode: "HOME_VISIT",
-          preferredTime: null,
-          photos: [],
-          quoteDeadline: new Date(now + 32 * 3600000).toISOString(),
-          myQuote: null,
-          createdAt: new Date(now - 2 * 3600000).toISOString()
-        }
-      ],
-      meta: { page: 1, limit: PAGE_LIMIT, total: 5 }
-    },
-
-    jobs: {
-      items: [
-        {
-          id: "job-001",
-          status: "REPAIRING",
-          deviceBrand: "iPhone",
-          deviceModel: "13 Screen Repair",
-          otherPartyName: "Ada Obi",
-          scheduledAt: new Date(now).toISOString(),
-          total: 78500,
-          warrantyEndsAt: null,
-          prompt: null
-        },
-        {
-          id: "job-002",
-          status: "BOOKED",
-          deviceBrand: "Samsung",
-          deviceModel: "Battery Replacement",
-          otherPartyName: "John Musa",
-          scheduledAt: new Date(now + 86400000).toISOString(),
-          total: 42000,
-          warrantyEndsAt: null,
-          prompt: null
-        },
-        {
-          id: "job-003",
-          status: "DIAGNOSED",
-          deviceBrand: "HP",
-          deviceModel: "Laptop Keyboard Repair",
-          otherPartyName: "Grace Okafor",
-          scheduledAt: new Date(now + 2 * 86400000).toISOString(),
-          total: 35000,
-          warrantyEndsAt: null,
-          prompt: null
-        }
-      ],
-      meta: { page: 1, limit: PAGE_LIMIT, total: 3 }
-    },
-
-    notifications: {
-      items: [{
-        id: "notification-001",
-        type: "PRICE_CHANGE",
-        payload: {
-          title: "1 customer needs your answer",
-          message: "Price change on iPhone 13 · ₦8,000 added",
-          requestId: "request-001"
-        },
-        readAt: null,
-        createdAt: new Date(now - 5 * 60000).toISOString()
-      }],
-      meta: { page: 1, limit: PAGE_LIMIT, total: 1, unreadCount: 1 }
-    },
-
-    claims: {
-      items: [{
-        id: "claim-001",
-        jobId: "job-001",
-        status: "OPEN",
-        description: "Customer reported an issue after the repair.",
-        photos: [],
-        respondBy: new Date(now + 86400000).toISOString(),
-        declineReason: null,
-        outcome: null,
-        createdAt: new Date(now - 3600000).toISOString()
-      }],
-      meta: { page: 1, limit: PAGE_LIMIT, total: 1 }
-    }
-  };
-
-  async function apiGet(endpoint) {
-    if (!accessToken) throw new Error("No access token. Using mock data.");
-
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
-
-    try {
-      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-        method: "GET",
-        headers: {
-          Accept: "application/json",
-          Authorization: `Bearer ${accessToken}`
-        },
-        signal: controller.signal
-      });
-
-      const text = await response.text();
-      let body = {};
-
-      if (text) {
-        try {
-          body = JSON.parse(text);
-        } catch {
-          throw new Error(`The API response for ${endpoint} was not valid JSON.`);
-        }
-      }
-
-      if (!response.ok || body.success === false) {
-        const error = new Error(body?.error?.message || body?.message || `Request failed: ${response.status}`);
-        error.status = response.status;
-        throw error;
-      }
-
-      return Object.prototype.hasOwnProperty.call(body, "data") ? body.data : body;
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-
-  async function loadData(name, endpoint, fallback) {
-    if (!accessToken) {
-      console.info(`[RepairHub] ${name}: using mock data (no access token).`);
-      return { data: fallback, source: "mock" };
-    }
-
-    try {
-      const data = await apiGet(endpoint);
-      console.info(`[RepairHub] ${name}: loaded from API.`);
-      return { data, source: "api" };
-    } catch (error) {
-      console.warn(`[RepairHub] ${name}: using mock data.`, error.message);
-      return { data: fallback, source: "mock", error };
-    }
-  }
-
-  function getItems(data) {
-    if (Array.isArray(data)) return data;
-    if (Array.isArray(data?.items)) return data.items;
-    if (Array.isArray(data?.data?.items)) return data.data.items;
-    return [];
-  }
-
-  const welcomeHeading = document.querySelector(".welcome-section h1");
-  const profileAvatar = document.querySelector(".profile-avatar");
-  const notificationButton = document.querySelector(".notification-button");
-  const alertCard = document.querySelector(".customer-alert");
-  const alertTitle = document.querySelector(".alert-title");
-  const alertDescription = document.querySelector(".alert-description");
-  const alertButton = document.querySelector(".alert-button");
-  const statCards = document.querySelectorAll(".stat-card");
-  const activeJobCard = document.querySelector(".active-job-card");
-  const requestCards = document.querySelectorAll(".request-card");
-
-  let data = {
-    user: mock.me.user,
-    technician: mock.me.technician,
-    requests: mock.requests.items,
-    jobs: mock.jobs.items,
-    notifications: mock.notifications.items,
-    claims: mock.claims.items
-  };
-
-  let notificationPopup = null;
-  let profilePopup = null;
-  let openPopup = null;
-
-  function formatStatus(status) {
-    const labels = {
-      BOOKED: "Booked",
-      DIAGNOSED: "Diagnosed",
-      PARTS_ORDERED: "Parts ordered",
-      REPAIRING: "In progress",
-      AWAITING_APPROVAL: "Awaiting approval",
-      READY: "Ready",
-      COMPLETED: "Completed",
-      CANCELLED: "Cancelled"
-    };
-    return labels[status] || String(status || "Status unavailable").replaceAll("_", " ");
-  }
-
-  function timeAgo(value) {
-    if (!value) return "Recently received";
-    const date = new Date(value).getTime();
-    if (!Number.isFinite(date)) return "Recently received";
-
-    const minutes = Math.max(0, Math.floor((Date.now() - date) / 60000));
-    if (minutes < 1) return "Received just now";
-    if (minutes < 60) return `Received ${minutes} min ago`;
-
-    const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `Received ${hours} hour${hours === 1 ? "" : "s"} ago`;
-
-    const days = Math.floor(hours / 24);
-    return `Received ${days} day${days === 1 ? "" : "s"} ago`;
-  }
-
-  function dueDate(value) {
-    if (!value) return "Date not set";
-
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "Date not set";
-
-    const today = new Date();
-    const tomorrow = new Date();
-    tomorrow.setDate(today.getDate() + 1);
-
-    if (date.toDateString() === today.toDateString()) return "Today";
-    if (date.toDateString() === tomorrow.toDateString()) return "Tomorrow";
-
-    return date.toLocaleDateString("en-NG", {
-      weekday: "long",
-      day: "numeric",
-      month: "short"
-    });
-  }
-
-  function requestTitle(request) {
-    const device = [request.deviceBrand, request.deviceModel].filter(Boolean).join(" ");
-
-    return [
-      device,
-      request.description || request.category?.name,
-      request.serviceArea?.name
-    ].filter(Boolean).join(" · ") || "Repair request";
-  }
-
-  function notificationTitle(item) {
-    return item?.payload?.title || item?.payload?.heading ||
-      (item?.type ? String(item.type).replaceAll("_", " ") : "New notification");
-  }
-
-  function notificationMessage(item) {
-    return item?.payload?.message || item?.payload?.description ||
-      item?.payload?.body || "Open notifications to view the details.";
-  }
-
-  function notificationLink(item) {
-    if (item?.payload?.jobId) {
-      return `job-details.html?id=${encodeURIComponent(item.payload.jobId)}`;
-    }
-
-    if (item?.payload?.requestId) {
-      return `repair-request.html?id=${encodeURIComponent(item.payload.requestId)}`;
-    }
-
-    return null;
-  }
-
-  function renderWelcome() {
-    const fullName = data.user?.fullName || "Technician";
-    const firstName = fullName.trim().split(/\s+/)[0] || "Technician";
-
-    if (welcomeHeading) {
-      const nameSlot = welcomeHeading.querySelector(".technician-name, [data-technician-name]");
-
-      if (nameSlot) {
-        nameSlot.textContent = firstName;
-      } else {
-        const textNode = Array.from(welcomeHeading.childNodes).find(node =>
-          node.nodeType === Node.TEXT_NODE && node.textContent.includes("Hello")
-        );
-
-        if (textNode) textNode.textContent = `Hello, ${firstName}.`;
-      }
-    }
-
-    if (profileAvatar) {
-      profileAvatar.textContent = firstName.charAt(0).toUpperCase();
-      profileAvatar.setAttribute("aria-label", `Open ${fullName}'s profile`);
-      profileAvatar.title = fullName;
-    }
-
-    const verification = document.querySelector(".verification-status, [data-verification-status]");
-
-    if (verification && data.technician?.verificationStatus) {
-      verification.textContent = data.technician.verificationStatus.replaceAll("_", " ");
-    }
-  }
-
-  function renderStats() {
-    const activeJobs = data.jobs.filter(job => ACTIVE_STATUSES.includes(job.status)).length;
-
-    const counts = {
-      "active job": activeJobs,
-      "new request": data.requests.length,
-      claim: data.claims.length
-    };
-
-    statCards.forEach(card => {
-      const label = card.textContent.toLowerCase();
-      const key = Object.keys(counts).find(item => label.includes(item));
-
-      if (!key) return;
-
-      const number = Array.from(
-        card.querySelectorAll(".stat-number, .stat-value, strong, h2, h3, p, span")
-      ).find(element => /^\d+$/.test(element.textContent.trim()));
-
-      if (number) number.textContent = counts[key];
-    });
-  }
-
-  function renderAlert() {
-    const item = data.notifications.find(notification => !notification.readAt) || data.notifications[0];
-
-    if (!item) {
-      if (alertTitle) alertTitle.textContent = "You're all caught up";
-      if (alertDescription) alertDescription.textContent = "You have no new notifications.";
-      if (alertButton) alertButton.hidden = true;
-      return;
-    }
-
-    if (alertTitle) alertTitle.textContent = notificationTitle(item);
-    if (alertDescription) alertDescription.textContent = notificationMessage(item);
-
-    if (alertButton) {
-      alertButton.hidden = false;
-
-      const link = notificationLink(item);
-
-      if (link && alertButton.tagName === "A") {
-        alertButton.href = link;
-      } else if (link) {
-        alertButton.onclick = () => {
-          window.location.href = link;
-        };
-      }
-    }
-
-    if (alertCard) alertCard.dataset.notificationId = item.id || "";
-  }
-
-  function renderActiveJob() {
-    if (!activeJobCard) return;
-
-    const job = data.jobs.find(item => ACTIVE_STATUSES.includes(item.status));
-
-    const title = activeJobCard.querySelector(".job-main-details h3");
-    const location = activeJobCard.querySelector(".job-location");
-    const status = activeJobCard.querySelector(".job-status");
-    const due = activeJobCard.querySelector(".job-due strong");
-    const button = activeJobCard.querySelector(".job-footer .primary-button");
-
-    if (!job) {
-      if (title) title.textContent = "No active jobs yet";
-      if (location) location.textContent = "New accepted jobs will appear here.";
-      if (status) status.textContent = "No active job";
-      if (button) button.hidden = true;
-      return;
-    }
-
-    if (title) {
-      title.textContent = [job.deviceBrand, job.deviceModel].filter(Boolean).join(" ") || "Repair job";
-    }
-
-    if (location) {
-      location.textContent = job.otherPartyName
-        ? `Customer: ${job.otherPartyName}`
-        : "Customer details available in job details";
-    }
-
-    if (status) status.textContent = formatStatus(job.status);
-    if (due) due.textContent = dueDate(job.scheduledAt);
-
-    if (button) {
-      button.hidden = false;
-
-      const link = `job-details.html?id=${encodeURIComponent(job.id)}`;
-
-      if (button.tagName === "A") {
-        button.href = link;
-      } else {
-        button.onclick = () => {
-          window.location.href = link;
-        };
-      }
-    }
-  }
-
-  function renderRequests() {
-    requestCards.forEach((card, index) => {
-      const request = data.requests[index];
-
-      const title = card.querySelector(".request-information h3");
-      const received = card.querySelector(".request-information p");
-      const button = card.querySelector(".request-button");
-
-      if (!request) {
-        card.hidden = true;
-        return;
-      }
-
-      card.hidden = false;
-
-      if (title) title.textContent = requestTitle(request);
-      if (received) received.textContent = timeAgo(request.createdAt);
-
-      if (button) {
-        const link = `repair-request.html?id=${encodeURIComponent(request.id)}`;
-
-        if (button.tagName === "A") {
-          button.href = link;
-        } else {
-          button.onclick = () => {
-            window.location.href = link;
-          };
-        }
-      }
-    });
-  }
-
-  function makePopup(id, title) {
-    const popup = document.createElement("div");
-
-    popup.id = id;
-    popup.className = "dashboard-popup";
-    popup.setAttribute("role", "dialog");
-    popup.setAttribute("aria-modal", "false");
-
-    const heading = document.createElement("h3");
-    heading.className = "dashboard-popup-title";
-    heading.textContent = title;
-
-    popup.appendChild(heading);
-
-    return popup;
-  }
-
-  function closePopups() {
-    if (notificationPopup) notificationPopup.hidden = true;
-    if (profilePopup) profilePopup.hidden = true;
-
-    openPopup = null;
-
-    if (notificationButton) notificationButton.setAttribute("aria-expanded", "false");
-    if (profileAvatar) profileAvatar.setAttribute("aria-expanded", "false");
-  }
-
-  function togglePopup(popup, type) {
-    if (!popup) return;
-
-    if (openPopup === type && !popup.hidden) {
-      closePopups();
-      return;
-    }
-
-    closePopups();
-    popup.hidden = false;
-    openPopup = type;
-
-    if (type === "notifications" && notificationButton) {
-      notificationButton.setAttribute("aria-expanded", "true");
-    }
-
-    if (type === "profile" && profileAvatar) {
-      profileAvatar.setAttribute("aria-expanded", "true");
-    }
-  }
-
-  function renderNotificationPopup() {
-    if (!notificationButton) return;
-
-    if (!notificationPopup) {
-      notificationPopup = makePopup("technician-notifications-popup", "Notifications");
-      notificationButton.parentElement.appendChild(notificationPopup);
-    }
-
-    notificationPopup.querySelectorAll(
-      ".dashboard-popup-item, .dashboard-popup-empty, .dashboard-popup-footer"
-    ).forEach(element => element.remove());
-
-    if (!data.notifications.length) {
-      const empty = document.createElement("p");
-      empty.className = "dashboard-popup-empty";
-      empty.textContent = "You have no notifications.";
-      notificationPopup.appendChild(empty);
-    } else {
-      data.notifications.slice(0, 5).forEach(item => {
-        const row = document.createElement("div");
-        row.className = "dashboard-popup-item";
-
-        const title = document.createElement("p");
-        title.className = "dashboard-popup-item-title";
-        title.textContent = notificationTitle(item);
-
-        const message = document.createElement("p");
-        message.className = "dashboard-popup-item-message";
-        message.textContent = notificationMessage(item);
-
-        row.append(title, message);
-
-        const link = notificationLink(item);
-
-        if (link) {
-          row.classList.add("is-clickable");
-          row.tabIndex = 0;
-          row.setAttribute("role", "link");
-
-          row.addEventListener("click", () => {
-            window.location.href = link;
-          });
-
-          row.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") {
-              window.location.href = link;
-            }
-          });
-        }
-
-        notificationPopup.appendChild(row);
-      });
-    }
-
-    const footer = document.createElement("p");
-    footer.className = "dashboard-popup-footer";
-    footer.textContent = `${data.notifications.length} notification(s)`;
-
-    notificationPopup.appendChild(footer);
-  }
-
-  function renderProfilePopup() {
-    if (!profileAvatar) return;
-
-    if (!profilePopup) {
-      profilePopup = makePopup("technician-profile-popup", "Technician profile");
-      profileAvatar.parentElement.appendChild(profilePopup);
-    }
-
-    profilePopup.querySelectorAll(".dashboard-popup-item").forEach(element => element.remove());
-
-    const details = [
-      `Name: ${data.user?.fullName || "Technician"}`,
-      `Email: ${data.user?.email || "Email unavailable"}`,
-      `Verification: ${(data.technician?.verificationStatus || "Unavailable").replaceAll("_", " ")}`
+(function () {
+    "use strict";
+
+    // Add the confirmed backend URL when the team verifies it.
+    const API_BASE_URL = "https://repairhub-backend-production-f8d0ba67.up.railway.app/api/v1";
+    const PAGE_LIMIT = 20;
+
+    const ACTIVE_JOB_STATUSES = [
+        "BOOKED",
+        "DIAGNOSED",
+        "PARTS_ORDERED",
+        "REPAIRING",
+        "AWAITING_APPROVAL",
+        "READY"
     ];
 
-    details.forEach(value => {
-      const line = document.createElement("p");
-      line.className = "dashboard-popup-item";
-      line.textContent = value;
-      profilePopup.appendChild(line);
-    });
-  }
+    const state = {
+        user: null,
+        technician: null,
+        requests: [],
+        jobs: [],
+        notifications: [],
+        claims: []
+    };
 
-  function setupPopups() {
-    if (notificationButton) {
-      notificationButton.setAttribute("aria-haspopup", "dialog");
-      notificationButton.setAttribute("aria-expanded", "false");
+    const selectors = {
+        welcomeHeading: ".welcome-section h1",
+        profileButton: ".profile-avatar",
+        notificationButton: ".notification-button",
+        alert: ".customer-alert",
+        alertTitle: ".alert-title",
+        alertDescription: ".alert-description",
+        alertButton: ".alert-button",
+        statCards: ".stat-card",
+        activeJobCard: ".active-job-card",
+        matchingRequests: ".matching-requests-section"
+    };
 
-      notificationButton.addEventListener("click", event => {
-        event.stopPropagation();
-        renderNotificationPopup();
-        togglePopup(notificationPopup, "notifications");
-      });
-    }
-
-    if (profileAvatar) {
-      profileAvatar.setAttribute("aria-haspopup", "dialog");
-      profileAvatar.setAttribute("aria-expanded", "false");
-
-      if (!profileAvatar.hasAttribute("tabindex")) profileAvatar.tabIndex = 0;
-
-      profileAvatar.addEventListener("click", event => {
-        event.stopPropagation();
-        renderProfilePopup();
-        togglePopup(profilePopup, "profile");
-      });
-
-      profileAvatar.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          renderProfilePopup();
-          togglePopup(profilePopup, "profile");
+    function getAccessToken() {
+        if (window.REPAIRHUB_ACCESS_TOKEN) {
+            return window.REPAIRHUB_ACCESS_TOKEN;
         }
-      });
+
+        const possibleKeys = [
+            "accessToken",
+            "access_token",
+            "repairhub_access_token",
+            "repairHubToken",
+            "token"
+        ];
+
+        for (const key of possibleKeys) {
+            const token =
+                localStorage.getItem(key) ||
+                sessionStorage.getItem(key);
+
+            if (token) return token;
+        }
+
+        return null;
     }
 
-    document.addEventListener("click", event => {
-      const insidePopup = event.target.closest(".dashboard-popup");
-      const onBell = notificationButton?.contains(event.target);
-      const onAvatar = profileAvatar?.contains(event.target);
+    function showMessage(message, type) {
+        let notice = document.querySelector(".dashboard-api-message");
 
-      if (!insidePopup && !onBell && !onAvatar) closePopups();
-    });
+        if (!notice) {
+            notice = document.createElement("div");
+            notice.className = "dashboard-api-message";
 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closePopups();
-    });
-  }
+            notice.style.padding = "12px";
+            notice.style.margin = "12px 0";
+            notice.style.borderRadius = "8px";
+            notice.style.fontSize = "14px";
 
-  async function loadDashboard() {
-    const jobsQuery = new URLSearchParams({
-      status: ACTIVE_STATUSES.join(","),
-      page: "1",
-      limit: String(PAGE_LIMIT)
-    });
+            const dashboard = document.querySelector(
+                ".technician-dashboard"
+            );
 
-    const listQuery = new URLSearchParams({
-      page: "1",
-      limit: String(PAGE_LIMIT)
-    });
+            if (dashboard) {
+                dashboard.prepend(notice);
+            }
+        }
 
-    const [meResult, requestsResult, jobsResult, notificationsResult, claimsResult] =
-      await Promise.all([
-        loadData("Technician account", "/auth/me", mock.me),
-        loadData("Matching requests", `/technicians/requests?${listQuery}`, mock.requests),
-        loadData("Active jobs", `/jobs?${jobsQuery}`, mock.jobs),
-        loadData("Notifications", `/notifications?${listQuery}`, mock.notifications),
-        loadData("Claims", `/claims?${listQuery}`, mock.claims)
-      ]);
+        notice.textContent = message;
 
-    const me = meResult.data || mock.me;
-    const user = me.user || mock.me.user;
+        notice.style.background =
+            type === "error" ? "#FEE2E2" : "#EEF0FA";
 
-    const technician = Object.prototype.hasOwnProperty.call(me, "technician")
-      ? me.technician
-      : mock.me.technician;
-
-    let requests = getItems(requestsResult.data);
-
-    const jobs = getItems(jobsResult.data);
-    const notifications = getItems(notificationsResult.data);
-    const claims = getItems(claimsResult.data);
-
-    if (requestsResult.error?.status === 403 &&
-        technician?.verificationStatus !== "APPROVED") {
-      requests = [];
+        notice.style.color =
+            type === "error" ? "#991B1B" : "#1B1B1B";
     }
 
-    data = { user, technician, requests, jobs, notifications, claims };
+    async function apiGet(endpoint) {
+        const token = getAccessToken();
 
-    renderWelcome();
-    renderStats();
-    renderAlert();
-    renderActiveJob();
-    renderRequests();
+        if (!token) {
+            throw new Error("No login token found. Please sign in first.");
+        }
 
-    console.table([
-      { section: "Technician account", source: meResult.source },
-      { section: "Matching requests", source: requestsResult.source },
-      { section: "Active jobs", source: jobsResult.source },
-      { section: "Notifications", source: notificationsResult.source },
-      { section: "Claims", source: claimsResult.source }
-    ]);
+        const response = await fetch(
+            `${API_BASE_URL}${endpoint}`,
+            {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json",
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
 
-    if (!accessToken) {
-      console.info("No access token was found. The dashboard is using API-shaped mock data.");
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            result = {};
+        }
+
+        if (!response.ok) {
+            const errorMessage =
+                result?.error?.message ||
+                result?.message ||
+                result?.error ||
+                `Request failed with status ${response.status}`;
+
+            const error = new Error(errorMessage);
+            error.status = response.status;
+            error.data = result;
+            error.code = result?.error?.code;
+
+            throw error;
+        }
+
+        return result?.data ?? result;
     }
-  }
 
-  setupPopups();
+    function getItems(response) {
+        if (Array.isArray(response)) {
+            return response;
+        }
 
-  loadDashboard().catch(error => {
-    console.error("Technician dashboard could not finish loading:", error);
-  });
-});
+        if (Array.isArray(response?.items)) {
+            return response.items;
+        }
+
+        if (Array.isArray(response?.data?.items)) {
+            return response.data.items;
+        }
+
+        if (Array.isArray(response?.data)) {
+            return response.data;
+        }
+
+        return [];
+    }
+
+    function getUserName() {
+        const name =
+            state.user?.fullName ||
+            state.user?.name ||
+            state.technician?.fullName ||
+            "Technician";
+
+        return String(name).split(" ")[0];
+    }
+
+    function getRequestId(item) {
+        return (
+            item?.id ||
+            item?.requestId ||
+            ""
+        );
+    }
+
+    function getJobId(item) {
+        return (
+            item?.id ||
+            item?.jobId ||
+            ""
+        );
+    }
+
+    function getRequestTitle(request) {
+        const device =
+            request?.deviceName ||
+            request?.deviceModel ||
+            request?.device ||
+            "Repair request";
+
+        const issue =
+            request?.issue ||
+            request?.problem ||
+            request?.description ||
+            "";
+
+        const location =
+            request?.serviceArea?.name ||
+            request?.serviceArea ||
+            request?.location ||
+            "";
+
+        return [device, issue, location]
+            .filter(Boolean)
+            .join(" · ");
+    }
+
+    function getJobTitle(job) {
+        return (
+            job?.title ||
+            job?.deviceName ||
+            job?.deviceModel ||
+            job?.serviceName ||
+            "Repair job"
+        );
+    }
+
+    function getJobLocation(job) {
+        return (
+            job?.workshopAddress ||
+            job?.address ||
+            job?.serviceArea?.name ||
+            job?.serviceArea ||
+            ""
+        );
+    }
+
+    function getJobStatus(job) {
+        return job?.status || "UNKNOWN";
+    }
+
+    function formatStatus(status) {
+        return String(status)
+            .toLowerCase()
+            .replace(/_/g, " ")
+            .replace(/\b\w/g, letter => letter.toUpperCase());
+    }
+
+    function getNotificationText(notification) {
+        return (
+            notification?.message ||
+            notification?.title ||
+            notification?.description ||
+            "You have a new notification."
+        );
+    }
+
+    function getNotificationRequestId(notification) {
+        return (
+            notification?.payload?.requestId ||
+            notification?.requestId ||
+            null
+        );
+    }
+
+    function notificationLink(notification) {
+        const requestId = getNotificationRequestId(notification);
+
+        if (requestId) {
+            return `T.repair-request.html?id=${encodeURIComponent(requestId)}`;
+        }
+
+        return "T.repair-request.html";
+    }
+
+    function formatDate(dateValue) {
+        if (!dateValue) return "New repair request";
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return "New repair request";
+        }
+
+        return `Received ${date.toLocaleDateString()}`;
+    }
+
+    function renderWelcome() {
+        const heading = document.querySelector(
+            selectors.welcomeHeading
+        );
+
+        if (heading) {
+            heading.childNodes[0].textContent =
+                `Hello, ${getUserName()}. `;
+        }
+    }
+
+    function renderStatistics() {
+        const cards = document.querySelectorAll(
+            selectors.statCards
+        );
+
+        if (cards.length < 3) return;
+
+        const activeJobs = state.jobs.filter(job => {
+            return ACTIVE_JOB_STATUSES.includes(
+                String(getJobStatus(job)).toUpperCase()
+            );
+        });
+
+        cards[0].querySelector("h2").textContent =
+            activeJobs.length;
+
+        cards[1].querySelector("h2").textContent =
+            state.requests.length;
+
+        cards[2].querySelector("h2").textContent =
+            state.claims.length;
+    }
+
+    function renderAlert() {
+        const alert = document.querySelector(selectors.alert);
+        const title = document.querySelector(selectors.alertTitle);
+        const description = document.querySelector(
+            selectors.alertDescription
+        );
+        const button = document.querySelector(selectors.alertButton);
+
+        if (!alert || !title || !description || !button) return;
+
+        const notification = state.notifications.find(item => {
+            return Boolean(getNotificationRequestId(item));
+        });
+
+        if (!notification) {
+            alert.hidden = true;
+            return;
+        }
+
+        alert.hidden = false;
+
+        title.textContent = getNotificationText(notification);
+
+        description.textContent =
+            notification?.payload?.description ||
+            notification?.description ||
+            "You have a new update.";
+
+        button.href = notificationLink(notification);
+    }
+
+    function renderActiveJob() {
+        const card = document.querySelector(
+            selectors.activeJobCard
+        );
+
+        if (!card) return;
+
+        const activeJob = state.jobs.find(job => {
+            return ACTIVE_JOB_STATUSES.includes(
+                String(getJobStatus(job)).toUpperCase()
+            );
+        });
+
+        if (!activeJob) {
+            card.hidden = true;
+            return;
+        }
+
+        card.hidden = false;
+
+        const heading = card.querySelector("h3");
+        const location = card.querySelector(".job-location");
+        const status = card.querySelector(".job-status");
+        const button = card.querySelector(
+            ".job-footer .primary-button"
+        );
+
+        const dueDetails = card.querySelector(".job-due");
+
+        if (heading) {
+            heading.textContent = getJobTitle(activeJob);
+        }
+
+        if (location) {
+            location.textContent = getJobLocation(activeJob);
+        }
+
+        if (status) {
+            status.textContent = formatStatus(
+                getJobStatus(activeJob)
+            );
+        }
+
+        // Do not display the hardcoded "Due Today" example.
+        if (dueDetails) {
+            dueDetails.hidden = true;
+        }
+
+        if (button) {
+            const jobId = getJobId(activeJob);
+
+            button.href = jobId
+                ? `job-details.html?id=${encodeURIComponent(jobId)}`
+                : "job-details.html";
+        }
+    }
+
+    function renderRequests() {
+        const section = document.querySelector(
+            selectors.matchingRequests
+        );
+
+        if (!section) return;
+
+        section.querySelectorAll(".request-card").forEach(card => {
+            card.remove();
+        });
+
+        const oldMessage = section.querySelector(
+            ".empty-requests-message"
+        );
+
+        if (oldMessage) {
+            oldMessage.remove();
+        }
+
+        if (state.requests.length === 0) {
+            const emptyMessage = document.createElement("p");
+
+            emptyMessage.className = "empty-requests-message";
+            emptyMessage.textContent = "No new matching requests.";
+
+            section.appendChild(emptyMessage);
+            return;
+        }
+
+        state.requests.forEach(request => {
+            const card = document.createElement("article");
+            card.className = "request-card";
+
+            const information = document.createElement("div");
+            information.className = "request-information";
+
+            const heading = document.createElement("h3");
+            heading.textContent = getRequestTitle(request);
+
+            const description = document.createElement("p");
+            description.textContent = formatDate(
+                request?.createdAt || request?.created_at
+            );
+
+            const button = document.createElement("a");
+            button.className = "primary-button request-button";
+            button.textContent = "View Request";
+
+            const requestId = getRequestId(request);
+
+            button.href = requestId
+                ? `T.repair-request.html?id=${encodeURIComponent(requestId)}`
+                : "T.repair-request.html";
+
+            information.appendChild(heading);
+            information.appendChild(description);
+
+            card.appendChild(information);
+            card.appendChild(button);
+
+            section.appendChild(card);
+        });
+    }
+
+    function renderNotificationCount() {
+        const button = document.querySelector(
+            selectors.notificationButton
+        );
+
+        if (!button) return;
+
+        const unreadCount = state.notifications.filter(notification => {
+            return (
+                notification?.read === false ||
+                notification?.isRead === false
+            );
+        }).length;
+
+        button.setAttribute(
+            "aria-label",
+            unreadCount > 0
+                ? `Notifications, ${unreadCount} unread`
+                : "Notifications"
+        );
+    }
+
+    function renderDashboard() {
+        renderWelcome();
+        renderStatistics();
+        renderAlert();
+        renderActiveJob();
+        renderRequests();
+        renderNotificationCount();
+    }
+
+    async function loadDashboard() {
+        if (!API_BASE_URL) {
+            showMessage(
+                "The backend API URL has not been configured yet.",
+                "error"
+            );
+            return;
+        }
+
+        if (!getAccessToken()) {
+            showMessage(
+                "No login token found. Please sign in first.",
+                "error"
+            );
+            return;
+        }
+
+        showMessage("Loading dashboard data...", "info");
+
+        const jobsEndpoint =
+            `/jobs?page=1&limit=${PAGE_LIMIT}`;
+
+        const results = await Promise.allSettled([
+            apiGet("/auth/me"),
+            apiGet(`/technicians/requests?page=1&limit=${PAGE_LIMIT}`),
+            apiGet(jobsEndpoint),
+            apiGet(`/notifications?page=1&limit=${PAGE_LIMIT}`),
+            apiGet(`/claims?page=1&limit=${PAGE_LIMIT}`)
+        ]);
+
+        const errors = [];
+
+        if (results[0].status === "fulfilled") {
+            const userData = results[0].value;
+
+            state.user =
+                userData?.user ||
+                userData;
+
+            state.technician =
+                userData?.technician ||
+                null;
+        } else {
+            errors.push(results[0].reason);
+        }
+
+        if (results[1].status === "fulfilled") {
+            state.requests = getItems(results[1].value);
+        } else {
+            errors.push(results[1].reason);
+        }
+
+        if (results[2].status === "fulfilled") {
+            state.jobs = getItems(results[2].value);
+        } else {
+            errors.push(results[2].reason);
+        }
+
+        if (results[3].status === "fulfilled") {
+            state.notifications = getItems(results[3].value);
+        } else {
+            errors.push(results[3].reason);
+        }
+
+        if (results[4].status === "fulfilled") {
+            state.claims = getItems(results[4].value);
+        } else {
+            errors.push(results[4].reason);
+        }
+
+        renderDashboard();
+
+        const notice = document.querySelector(
+            ".dashboard-api-message"
+        );
+
+        if (errors.length === 0) {
+            if (notice) notice.remove();
+            return;
+        }
+
+        const notVerified = errors.some(error => {
+            return error?.status === 403 &&
+                error?.code === "NOT_VERIFIED";
+        });
+
+        const unauthorised = errors.some(error => {
+            return error?.status === 401;
+        });
+
+        if (unauthorised) {
+            showMessage(
+                "Your session has expired or you are not logged in. Please sign in again.",
+                "error"
+            );
+        } else if (notVerified) {
+            showMessage(
+                "Your technician account is awaiting admin verification. Technician requests are unavailable until approval.",
+                "info"
+            );
+        } else {
+            console.error("RepairHub dashboard API errors:", errors);
+
+            showMessage(
+                `Some dashboard information could not be loaded: ${errors[0].message}`,
+                "error"
+            );
+        }
+    }
+
+    function setupNavigation() {
+        const profileButton = document.querySelector(
+            selectors.profileButton
+        );
+
+        if (profileButton) {
+            profileButton.addEventListener("click", function () {
+                window.location.href = "technician-profile.html";
+            });
+        }
+
+        const notificationButton = document.querySelector(
+            selectors.notificationButton
+        );
+
+        if (notificationButton) {
+            notificationButton.addEventListener("click", function () {
+                const notification = state.notifications.find(item => {
+                    return Boolean(getNotificationRequestId(item));
+                });
+
+                if (notification) {
+                    window.location.href =
+                        notificationLink(notification);
+                } else {
+                    showMessage(
+                        "There are no request notifications to display.",
+                        "info"
+                    );
+                }
+            });
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        setupNavigation();
+        loadDashboard();
+    });
+
+})();

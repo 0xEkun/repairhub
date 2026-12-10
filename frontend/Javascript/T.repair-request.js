@@ -3,9 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("RepairHub Repair Request JavaScript is connected!");
 
   // 1. API SETTINGS
-  const API_BASE_URL = (
-    window.REPAIRHUB_API_BASE_URL || "http://localhost:5000/api/v1"
-  ).replace(/\/$/, "");
+  const API_BASE_URL = "https://repairhub-backend-production-f8d0ba67.up.railway.app/api/v1";
 
   const params = new URLSearchParams(window.location.search);
   const requestId = params.get("id");
@@ -35,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // 3. TEMPORARY MOCK DATA
-  // This displays while the backend is unavailable.
+  // This displays only for the matching demo request ID.
 
   const mockRequest = {
     id: "request-001",
@@ -303,13 +301,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 9. LOAD REQUEST FROM API OR MOCK DATA
   async function loadRequest() {
-    if (!accessToken) {
-      console.info("Displaying temporary mock request data.");
 
-      renderRequest({
-        ...mockRequest,
-        id: requestId || mockRequest.id
-      });
+    // Display an error if the URL has no request ID.
+    function showUnavailable(message) {
+      currentRequest = null;
+
+      showPageMessage(message, "error");
+
+      elements.title.textContent = "Request unavailable";
+      elements.location.textContent =
+        "Request details could not be loaded.";
+
+      elements.description.textContent =
+        "Return to your dashboard and try opening this request again.";
+
+      elements.photo.hidden = true;
+      elements.photoCaption.hidden = true;
+      elements.noPhoto.hidden = true;
+
+      elements.prepareButton.disabled = true;
+      elements.prepareButton.textContent = "Request Unavailable";
+    }
+
+    if (!requestId) {
+      showUnavailable(
+        "No request ID was provided in the page URL."
+      );
+
+      return;
+    }
+
+    // Only show the iPhone demo data for its own demo ID.
+    if (!accessToken) {
+      if (requestId === mockRequest.id) {
+        renderRequest(mockRequest);
+
+        showPageMessage(
+          "Demo mode: displaying temporary iPhone request data."
+        );
+      } else {
+        showUnavailable(
+          "This request has not been loaded. Connect to the backend to view its actual details."
+        );
+      }
 
       return;
     }
@@ -320,7 +354,7 @@ document.addEventListener("DOMContentLoaded", () => {
         limit: "50"
       });
 
-      // This is the documented technician inbox endpoint.
+      // Fetch the technician's matching requests.
       const result = await apiRequest(
         `/technicians/requests?${query}`
       );
@@ -329,51 +363,31 @@ document.addEventListener("DOMContentLoaded", () => {
         ? result.items
         : [];
 
-      // Use the requested ID, or the first available request.
-      const request = requestId
-        ? requests.find(
-            item => String(item.id) === String(requestId)
-          )
-        : requests[0];
+      // Find the exact request ID supplied in the URL.
+      const request = requests.find(
+        item => String(item.id) === String(requestId)
+      );
 
       if (!request) {
-        showPageMessage(
-          "No matching repair request was found.",
-          "error"
+        showUnavailable(
+          "No matching repair request was found."
         );
-
-        elements.title.textContent = "Request unavailable";
-        elements.location.textContent = "No request found.";
-        elements.description.textContent =
-          "Return to your dashboard and open a request from your matching requests list.";
-
-        elements.photo.hidden = true;
-        elements.photoCaption.hidden = true;
-        elements.noPhoto.hidden = true;
-
-        elements.prepareButton.disabled = true;
-        elements.prepareButton.textContent = "Request Unavailable";
 
         return;
       }
 
-      console.log("Repair request loaded from API.");
+      console.log("Repair request loaded:", request.id);
 
       renderRequest(request);
 
     } catch (error) {
-      console.warn(
-        "API unavailable. Displaying mock data:",
-        error.message
+      console.error(
+        "Could not load repair request:",
+        error
       );
 
-      renderRequest({
-        ...mockRequest,
-        id: requestId || mockRequest.id
-      });
-
-      showPageMessage(
-        "Demo data is displayed because the API could not be reached. This request has not been loaded from the backend."
+      showUnavailable(
+        "The backend could not load this request. No demo details have been substituted."
       );
     }
   }

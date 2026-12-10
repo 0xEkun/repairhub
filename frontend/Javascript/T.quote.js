@@ -2,40 +2,23 @@
 document.addEventListener("DOMContentLoaded", () => {
   console.log("RepairHub Quote is connected!");
 
-  // API SETTINGS
-  const API_BASE_URL = (
-    window.REPAIRHUB_API_BASE_URL || "http://localhost:5000/api/v1"
-  ).replace(/\/$/, "");
+  // API URL: set this when the backend confirms the Railway URL.
+  const API_BASE_URL = "https://repairhub-backend-production-f8d0ba67.up.railway.app/api/v1";
 
-  const tokenKeys = [
-    "accessToken",
-    "access_token",
-    "repairhubAccessToken",
-    "repairhub_access_token",
-    "repairhub_token",
-    "authToken",
-    "token"
-  ];
-
-  // GET REQUEST ID FROM URL
+  // Get request ID from the page URL.
   const params = new URLSearchParams(window.location.search);
   const requestId = params.get("id");
 
-  // GET ACCESS TOKEN
+  // Get access token.
   function getAccessToken() {
-    if (window.REPAIRHUB_ACCESS_TOKEN) {
-      return window.REPAIRHUB_ACCESS_TOKEN;
-    }
+    const keys = ["accessToken", "token"];
 
-    for (const key of tokenKeys) {
-      try {
-        const token =
-          localStorage.getItem(key) || sessionStorage.getItem(key);
+    for (const key of keys) {
+      const token =
+        localStorage.getItem(key) ||
+        sessionStorage.getItem(key);
 
-        if (token) return token;
-      } catch (error) {
-        console.warn("Could not read access token:", error);
-      }
+      if (token) return token;
     }
 
     return null;
@@ -43,25 +26,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const accessToken = getAccessToken();
 
-  // HTML ELEMENTS
+  // Form elements.
   const form = document.querySelector("#quoteForm");
-  const diagnosis = document.querySelector("#diagnosis");
+  const diagnosisFeeInput = document.querySelector("#diagnosisFee");
   const labourInput = document.querySelector("#labourAmount");
   const partsInput = document.querySelector("#partsAmount");
   const partsQuality = document.querySelector("#partsQuality");
   const readyIn = document.querySelector("#readyIn");
   const warranty = document.querySelector("#warranty");
+  const sendQuoteBtn = document.querySelector("#sendQuoteBtn");
 
+  const previewDiagnosisFee = document.querySelector("#previewDiagnosisFee");
   const previewLabour = document.querySelector("#previewLabour");
   const previewParts = document.querySelector("#previewParts");
   const quoteTotal = document.querySelector("#quoteTotal");
   const previewWarranty = document.querySelector("#previewWarranty");
 
-  const sendQuoteBtn = document.querySelector("#sendQuoteBtn");
+  const requestTitle = document.querySelector(".request-top h2");
+  const requestLocation = document.querySelector(".request-summary p");
+  const statusBadge = document.querySelector(".status-badge");
 
   if (
     !form ||
-    !diagnosis ||
+    !diagnosisFeeInput ||
     !labourInput ||
     !partsInput ||
     !partsQuality ||
@@ -73,12 +60,11 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // STATUS MESSAGE
+  // Status message.
   const message = document.createElement("p");
   message.id = "quoteMessage";
   message.setAttribute("role", "status");
   message.setAttribute("aria-live", "polite");
-
   message.style.fontSize = "13px";
   message.style.marginTop = "10px";
   message.style.lineHeight = "1.5";
@@ -91,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
       type === "error" ? "#D93025" : "#246BFD";
   }
 
-  // FORMAT NAIRA
+  // Format Naira.
   function formatNaira(amount) {
     return new Intl.NumberFormat("en-NG", {
       style: "currency",
@@ -100,7 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }).format(amount);
   }
 
-  // GET VALID AMOUNT
   function getAmount(input) {
     const amount = Number(input.value);
 
@@ -111,11 +96,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return Math.floor(amount);
   }
 
-  // UPDATE CUSTOMER PREVIEW
+  // Update customer preview.
   function updatePreview() {
+    const diagnosisFee = getAmount(diagnosisFeeInput);
     const labour = getAmount(labourInput);
     const parts = getAmount(partsInput);
-    const total = labour + parts;
+
+    const total = diagnosisFee + labour + parts;
+
+    if (previewDiagnosisFee) {
+      previewDiagnosisFee.textContent = formatNaira(diagnosisFee);
+    }
 
     previewLabour.textContent = formatNaira(labour);
     previewParts.textContent = formatNaira(parts);
@@ -123,35 +114,36 @@ document.addEventListener("DOMContentLoaded", () => {
     previewWarranty.textContent = warranty.value;
   }
 
-  // PLUS AND MINUS BUTTONS
-  const amountButtons = document.querySelectorAll(".amount-control");
-
-  amountButtons.forEach(button => {
+  // Amount increase and decrease buttons.
+  document.querySelectorAll(".amount-control").forEach(button => {
     button.addEventListener("click", () => {
-      const targetId = button.dataset.target;
+      const input = document.getElementById(button.dataset.target);
       const step = Number(button.dataset.step);
-      const input = document.getElementById(targetId);
 
       if (!input || !Number.isFinite(step)) return;
 
-      const currentAmount = getAmount(input);
-      const nextAmount = Math.max(0, currentAmount + step);
+      input.value = Math.max(
+        0,
+        getAmount(input) + step
+      );
 
-      input.value = nextAmount;
       updatePreview();
     });
   });
 
-  // UPDATE PREVIEW WHEN VALUES CHANGE
-  [labourInput, partsInput, warranty].forEach(input => {
+  [diagnosisFeeInput, labourInput, partsInput, warranty].forEach(input => {
     input.addEventListener("input", updatePreview);
     input.addEventListener("change", updatePreview);
   });
 
-  // API REQUEST FUNCTION
+  // API request helper.
   async function apiRequest(endpoint, options = {}) {
+    if (!API_BASE_URL) {
+      throw new Error("The backend API URL has not been configured yet.");
+    }
+
     if (!accessToken) {
-      throw new Error("You are not logged in. Please sign in again.");
+      throw new Error("Please log in to your technician account.");
     }
 
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
@@ -188,91 +180,131 @@ document.addEventListener("DOMContentLoaded", () => {
       throw error;
     }
 
-    return Object.prototype.hasOwnProperty.call(result, "data")
-      ? result.data
-      : result;
+    return result.data ?? result;
   }
 
-  // BUILD QUOTE DATA
+  // Load the technician's matching requests.
+  async function loadRequest() {
+    if (!requestId) {
+      showMessage(
+        "Request ID is missing. Open this page from a repair request.",
+        "error"
+      );
+      sendQuoteBtn.disabled = true;
+      return;
+    }
+
+    try {
+      const result = await apiRequest(
+        "/technicians/requests?page=1&limit=100"
+      );
+
+      const requests = result.items || [];
+
+      const request = requests.find(
+        item => String(item.id) === String(requestId)
+      );
+
+      if (!request) {
+        throw new Error(
+          "This request was not found in your technician request list."
+        );
+      }
+
+      // Display real request information.
+      const device = [
+        request.deviceBrand,
+        request.deviceModel
+      ].filter(Boolean).join(" ");
+
+      if (requestTitle) {
+        requestTitle.textContent =
+          `${device || "Repair request"} · ${request.description || "Repair request"}`;
+      }
+
+      if (requestLocation) {
+        const area = request.serviceArea?.name || "";
+        const city = request.serviceArea?.city || "";
+
+        const serviceMode =
+          request.serviceMode === "HOME_VISIT"
+            ? "Home visit"
+            : "Workshop drop-off";
+
+        requestLocation.textContent =
+          [area, city, serviceMode].filter(Boolean).join(" · ");
+      }
+
+      if (statusBadge) {
+        statusBadge.textContent = request.myQuote
+          ? "Quote already submitted"
+          : "Open for quotes";
+      }
+
+      // Stop duplicate submissions if a quote already exists.
+      if (request.myQuote) {
+        sendQuoteBtn.disabled = true;
+        sendQuoteBtn.textContent = "Quote Already Sent";
+        showMessage("You already have a quote for this request.", "error");
+      } else {
+        sendQuoteBtn.disabled = false;
+        showMessage("Request loaded successfully.");
+      }
+
+    } catch (error) {
+      console.error("Could not load request:", error);
+      showMessage(error.message, "error");
+      sendQuoteBtn.disabled = true;
+    }
+  }
+
+  // Build quote data using only documented API fields.
   function collectQuote() {
+    const diagnosisFee = getAmount(diagnosisFeeInput);
     const labour = getAmount(labourInput);
     const parts = getAmount(partsInput);
 
-    if (!diagnosis.value.trim()) {
-      throw new Error("Please enter the diagnosis.");
-    }
-
-    if (labour <= 0) {
-      throw new Error("Please enter a valid labour amount.");
-    }
-
-    if (parts < 0) {
-      throw new Error("Parts amount cannot be negative.");
-    }
-
     const warrantyDays = parseInt(warranty.value, 10);
+    const readyDays = parseInt(readyIn.value, 10);
+
+    if (labour < 0 || parts < 0 || diagnosisFee < 0) {
+      throw new Error("Please enter valid amounts.");
+    }
 
     if (!Number.isFinite(warrantyDays) || warrantyDays < 7) {
       throw new Error("Warranty must be at least 7 days.");
     }
 
-    // Convert selected days into API-required hours.
-    const readyDays = parseInt(readyIn.value, 10);
-    const estimatedHours = readyDays * 24;
-
-    // Convert parts quality to API enum values.
-    const gradeMap = {
-      Original: "ORIGINAL",
-      OEM: "COMPATIBLE",
-      Compatible: "COMPATIBLE"
-    };
-
-    const grade = gradeMap[partsQuality.value];
-
-    // Use the device name shown in the request summary.
-    const requestTitle =
-      document.querySelector(".request-top h2")?.textContent || "Repair request";
-
-    const deviceName = requestTitle.split("·")[0].trim();
+    if (!Number.isFinite(readyDays) || readyDays <= 0) {
+      throw new Error("Please select a valid turnaround time.");
+    }
 
     const lines = [];
 
     if (parts > 0) {
       lines.push({
-        name: `${deviceName} screen`,
-        grade: grade,
+        name: "Repair parts",
+        grade: partsQuality.value,
         cost: parts
       });
     }
 
     return {
-      diagnosisFee: 0,
+      diagnosisFee: diagnosisFee,
       labour: labour,
-      estimatedHours: estimatedHours,
+      estimatedHours: readyDays * 24,
       warrantyDays: warrantyDays,
       lines: lines
     };
   }
 
-  // SUBMIT QUOTE
+  // Submit quote.
   form.addEventListener("submit", async event => {
     event.preventDefault();
-
     updatePreview();
 
     if (!requestId) {
-      showMessage(
-        "Request ID is missing. Open this page from a repair request before sending a quote.",
-        "error"
-      );
-      return;
-    }
-
-    if (!accessToken) {
-      showMessage(
-        "Demo mode: no access token found. Your quote has not been sent to the backend.",
-        "error"
-      );
+      showMessage("Request ID is missing.", "error");
       return;
     }
 
@@ -302,7 +334,6 @@ document.addEventListener("DOMContentLoaded", () => {
       showMessage("Your quote was submitted successfully.");
 
       sendQuoteBtn.textContent = "Quote Sent";
-      sendQuoteBtn.disabled = true;
 
     } catch (error) {
       console.error("Quote submission failed:", error);
@@ -328,7 +359,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // INITIAL PREVIEW
+  // Initial setup.
   updatePreview();
 
+  if (!API_BASE_URL || !accessToken) {
+    sendQuoteBtn.disabled = true;
+
+    showMessage(
+      !API_BASE_URL
+        ? "Waiting for the confirmed backend API URL."
+        : "Please log in to your technician account.",
+      "error"
+    );
+  } else {
+    loadRequest();
+  }
 });

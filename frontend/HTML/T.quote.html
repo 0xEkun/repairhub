@@ -37,76 +37,139 @@
       <!-- Request Summary -->
       <section class="request-summary">
         <div class="request-top">
-          <h2>iPhone 13 · Cracked screen</h2>
-          <span class="status-badge">Awaiting Customer</span>
+          <h2>Loading repair request...</h2>
+          <span class="status-badge">Loading...</span>
         </div>
-        <p>Ajah, Lagos · Workshop drop-off</p>
+        <p>Loading request details...</p>
       </section>
 
       <!-- Quote Form -->
       <form id="quoteForm">
 
-        <!-- Diagnosis -->
+        <!-- Diagnosis Fee -->
         <section class="quote-section">
-          <label for="diagnosis">Diagnosis</label>
-          <input
-            type="text"
-            id="diagnosis"
-            name="diagnosis"
-            value="Screen replacement"
-          >
+          <label for="diagnosisFee">Diagnosis fee</label>
+
+          <div class="amount-field">
+            <span class="currency">₦</span>
+
+            <input
+              type="number"
+              id="diagnosisFee"
+              name="diagnosisFee"
+              value="0"
+              min="0"
+              step="500"
+            >
+
+            <div class="amount-controls">
+              <button
+                type="button"
+                class="amount-control"
+                data-target="diagnosisFee"
+                data-step="-500"
+                aria-label="Decrease diagnosis fee"
+              >−</button>
+
+              <button
+                type="button"
+                class="amount-control"
+                data-target="diagnosisFee"
+                data-step="500"
+                aria-label="Increase diagnosis fee"
+              >+</button>
+            </div>
+          </div>
+
+          <p class="field-hint">Adjust in ₦500 steps</p>
         </section>
 
         <!-- Labour Amount -->
         <section class="quote-section">
           <label for="labourAmount">Labour Amount</label>
+
           <div class="amount-field">
             <span class="currency">₦</span>
+
             <input
               type="number"
               id="labourAmount"
               name="labourAmount"
-              value="18500"
+              value="0"
               min="0"
               step="500"
             >
+
             <div class="amount-controls">
-              <button type="button" class="amount-control" data-target="labourAmount" data-step="-500" aria-label="Decrease labour amount">−</button>
-              <button type="button" class="amount-control" data-target="labourAmount" data-step="500" aria-label="Increase labour amount">+</button>
+              <button
+                type="button"
+                class="amount-control"
+                data-target="labourAmount"
+                data-step="-500"
+                aria-label="Decrease labour amount"
+              >−</button>
+
+              <button
+                type="button"
+                class="amount-control"
+                data-target="labourAmount"
+                data-step="500"
+                aria-label="Increase labour amount"
+              >+</button>
             </div>
           </div>
+
           <p class="field-hint">Adjust in ₦500 steps</p>
         </section>
 
         <!-- Parts Amount -->
         <section class="quote-section">
           <label for="partsAmount">Parts amount</label>
+
           <div class="amount-field">
             <span class="currency">₦</span>
+
             <input
               type="number"
               id="partsAmount"
               name="partsAmount"
-              value="60000"
+              value="0"
               min="0"
               step="1000"
             >
+
             <div class="amount-controls">
-              <button type="button" class="amount-control" data-target="partsAmount" data-step="-1000" aria-label="Decrease parts amount">−</button>
-              <button type="button" class="amount-control" data-target="partsAmount" data-step="1000" aria-label="Increase parts amount">+</button>
+              <button
+                type="button"
+                class="amount-control"
+                data-target="partsAmount"
+                data-step="-1000"
+                aria-label="Decrease parts amount"
+              >−</button>
+
+              <button
+                type="button"
+                class="amount-control"
+                data-target="partsAmount"
+                data-step="1000"
+                aria-label="Increase parts amount"
+              >+</button>
             </div>
           </div>
+
           <p class="field-hint">Adjust in ₦1,000 steps</p>
         </section>
 
         <!-- Parts Quality -->
         <section class="quote-section">
           <label for="partsQuality">Parts quality</label>
+
           <select id="partsQuality" name="partsQuality">
-            <option value="Original" selected>Original</option>
-            <option value="OEM">OEM</option>
-            <option value="Compatible">Compatible</option>
+            <option value="ORIGINAL" selected>Original</option>
+            <option value="COMPATIBLE">Compatible</option>
+            <option value="USED">Used</option>
           </select>
+
           <p class="field-hint">This description appears to the customer</p>
         </section>
 
@@ -115,6 +178,7 @@
 
           <section class="quote-section">
             <label for="readyIn">Ready in</label>
+
             <select id="readyIn" name="readyIn">
               <option value="1 day">1 day</option>
               <option value="2 days" selected>2 days</option>
@@ -122,11 +186,13 @@
               <option value="5 days">5 days</option>
               <option value="7 days">7 days</option>
             </select>
+
             <p class="field-hint">Estimated turnaround</p>
           </section>
 
           <section class="quote-section">
             <label for="warranty">Warranty</label>
+
             <select id="warranty" name="warranty">
               <option value="7 days">7 days</option>
               <option value="14 days">14 days</option>
@@ -143,37 +209,43 @@
           <h2>Customer Preview</h2>
 
           <div class="preview-card">
+
             <div class="preview-row">
               <span>Diagnosis</span>
-              <span>₦0</span>
+              <span id="previewDiagnosisFee">₦0</span>
             </div>
 
             <div class="preview-row">
               <span>Labour</span>
-              <span id="previewLabour">₦18,500</span>
+              <span id="previewLabour">₦0</span>
             </div>
 
             <div class="preview-row">
-              <span>iPhone 13 screen</span>
-              <span id="previewParts">₦60,000</span>
+              <span>Parts</span>
+              <span id="previewParts">₦0</span>
             </div>
 
             <div class="preview-divider"></div>
 
             <div class="preview-row total-row">
               <strong>Total</strong>
-              <strong id="quoteTotal">₦78,500</strong>
+              <strong id="quoteTotal">₦0</strong>
             </div>
 
             <div class="preview-row warranty-row">
               <span>Warranty</span>
               <span id="previewWarranty">30 days</span>
             </div>
+
           </div>
         </section>
 
         <!-- Send Quote -->
-        <button type="submit" id="sendQuoteBtn" class="send-quote-btn">
+        <button
+          type="submit"
+          id="sendQuoteBtn"
+          class="send-quote-btn"
+        >
           Send Quote
         </button>
 
@@ -185,14 +257,14 @@
 
       <a href="T.dashboard.html" class="nav-item">
         <svg width="26" height="27" viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M24.9167 22.57V13.5927C24.9167 12.8693 24.7695 12.1535 24.4841 11.4887C24.1987 10.824 23.7811 10.2243 23.2567 9.72602L14.754 1.65002C14.2584 1.1792 13.6009 0.916687 12.9173 0.916687C12.2337 0.916687 11.5763 1.1792 11.0807 1.65002L2.57666 9.72602C2.05219 10.2243 1.63457 10.824 1.3492 11.4887C1.06382 12.1535 0.916656 12.8693 0.916656 13.5927V22.57C0.916656 23.2773 1.19761 23.9555 1.6977 24.4556C2.1978 24.9557 2.87608 25.2367 3.58332 25.2367H22.25C22.9572 25.2367 23.6355 24.9557 24.1356 24.4556C24.6357 23.9555 24.9167 23.2773 24.9167 22.57Z" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+          <path d="M24.9167 22.57V13.5927C24.9167 12.8693 24.7695 12.1535 24.4841 11.4887C24.1987 10.824 23.7811 10.2243 23.2567 9.72602L14.754 1.65002C14.2584 1.1792 13.6009 0.916687 12.9173 0.916687C12.2337 0.916687 11.5763 1.1792 11.0807 1.65002L2.57666 9.72602C2.05219 10.2243 1.63457 10.824 1.3492 11.4887C1.06382 12.1535 0.916656 12.8693 0.916656 13.5927V22.57C0.916656 23.2773 1.19761 23.9555 1.6977 24.4556C2.1978 24.9557 2.87608 25.2367 3.58332 25.2367H22.25C22.9572 25.2367 23.6355 24.9557 24.1356 24.4556C24.6357 23.9557 24.9167 23.2773 24.9167 22.57Z" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
         </svg>
         <span>Home</span>
       </a>
 
       <a href="#" class="nav-item">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M10.9908 12.678L1.5641 22.1047C1.30941 22.3507 1.10626 22.6449 0.966498 22.9703C0.826741 23.2956 0.753178 23.6455 0.750101 23.9996C0.747024 24.3537 0.814495 24.7048 0.948577 25.0325C1.08266 25.3603 1.28067 25.658 1.53105 25.9084C1.78143 26.1588 2.07917 26.3568 2.40689 26.4909C2.73461 26.6249 3.08576 26.6924 3.43984 26.6893C3.79392 26.6863 4.14384 26.6127 4.46918 26.4729C4.79452 26.3332 5.08878 26.13 5.33477 25.8753L14.7614 16.4487M20.5148 16.9353L25.6854 22.106C25.9401 22.352 26.1433 22.6462 26.283 22.9716C26.4228 23.2969 26.4964 23.6469 26.4994 24.0009C26.5025 24.355 26.435 24.7062 26.301 25.0339C26.1669 25.3616 25.9689 25.6593 25.7185 25.9097C25.4681 26.1601 25.1704 26.3581 24.8426 26.4922C24.5149 26.6263 24.1638 26.6937 23.8097 26.6907C23.4556 26.6876 23.1057 26.614 22.7804 26.4743L13.6361 17.5993M6.5681 6.40733L3.73744 7.34867L0.910768 2.63533L2.7961 0.75L7.51077 3.578L6.5681 6.40733L10.3414 10.1807" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+          <path d="M10.9908 12.678L1.5641 22.1047C1.30941 22.3507 1.10626 22.6449 0.966498 22.9703C0.826741 23.2956 0.753178 23.6455 0.750101 23.9996C0.747024 24.3537 0.814495 24.7048 0.948577 25.0325C1.08266 25.3603 1.28067 25.658 1.53105 25.9084C1.78143 26.1588 2.07917 26.3568 2.40689 26.4909C2.73461 26.6249 3.08576 26.6924 3.43984 26.6893C3.79392 26.6863 4.14384 26.6127 4.46918 26.4729L14.7614 16.4487M20.5148 16.9353L25.6854 22.106C25.9401 22.352 26.1433 22.6462 26.283 22.9716C26.4228 23.2969 26.4964 23.6469 26.4994 24.0009C26.5025 24.355 26.435 24.7062 26.301 25.0339C26.1669 25.3616 25.9689 25.6593 25.7185 25.9097C25.4681 26.1601 25.1704 26.3581 24.8426 26.4922C24.5149 26.6263 24.1638 26.6937 23.8097 26.6907L13.6361 17.5993M6.5681 6.40733L3.73744 7.34867L0.910768 2.63533L2.7961 0.75L7.51077 3.578L6.5681 6.40733L10.3414 10.1807" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
           <path d="M10.9908 12.678C9.86545 9.80732 10.0854 6.04066 12.4054 3.72066C14.7254 1.40066 19.0054 0.892657 21.3614 2.30732L17.3081 6.36066L16.9308 10.5087L21.0788 10.1327L25.1321 6.07799C26.5481 8.43532 26.0388 12.7153 23.7188 15.034C21.3988 17.354 17.6334 17.574 14.7628 16.4487" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
         </svg>
         <span>Repairs</span>
@@ -210,7 +282,7 @@
 
       <a href="#" class="nav-item">
         <svg width="20" height="28" viewBox="0 0 20 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M9.77417 12.5151C9.64083 12.5018 9.48083 12.5018 9.33417 12.5151C7.80377 12.4632 6.35369 11.8176 5.29101 10.7151C4.22832 9.61257 3.63649 8.13973 3.64083 6.60846C3.64083 3.3418 6.28083 0.688462 9.56083 0.688462C10.3374 0.674454 11.1091 0.813537 11.8319 1.09777C12.5547 1.382 13.2144 1.80581 13.7734 2.34501C14.3324 2.88421 14.7798 3.52824 15.0899 4.24031C15.4 4.95239 15.5668 5.71858 15.5808 6.49513C15.5948 7.27168 15.4558 8.04338 15.1715 8.76618C14.8873 9.48898 14.4635 10.1487 13.9243 10.7077C13.3851 11.2667 12.7411 11.7141 12.029 12.0242C11.3169 12.3343 10.5507 12.5011 9.77417 12.5151ZM3.1075 17.4351C-0.119167 19.5951 -0.119167 23.1151 3.1075 25.2618C6.77417 27.7151 12.7875 27.7151 16.4542 25.2618C19.6808 23.1018 19.6808 19.5818 16.4542 17.4351C12.8008 14.9951 6.7875 14.9951 3.1075 17.4351Z" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
+          <path d="M9.77417 12.5151C9.64083 12.5018 9.48083 12.5018 9.33417 12.5151C7.80377 12.4632 6.35369 11.8176 5.29101 10.7151C4.22832 9.61257 3.63649 8.13973 3.64083 6.60846C3.64083 3.3418 6.28083 0.688462 9.56083 0.688462C10.3374 0.674454 11.1091 0.813537 11.8319 1.09777C12.5547 1.382 13.2144 1.80581 13.7734 2.34501C14.3324 2.88421 14.7798 3.52824 15.0899 4.24031C15.4 4.95239 15.5668 5.71858 15.5808 6.49513C15.5948 7.27168 15.4558 8.04338 15.1715 8.76618C14.8873 9.48898 14.4635 10.1487 13.9243 10.7077C13.3851 11.2667 12.7411 11.7141 12.029 12.0242C11.3169 12.3341 10.5507 12.5011 9.77417 12.5151ZM3.1075 17.4351C-0.119167 19.5951 -0.119167 23.1151 3.1075 25.2618C6.77417 27.7151 12.7875 27.7151 16.4542 25.2618C19.6808 23.1018 19.6808 19.5818 16.4542 17.4351C12.8008 14.9951 6.7875 14.9951 3.1075 17.4351Z" stroke-width="1.375" stroke-linecap="round" stroke-linejoin="round" stroke="#1B1B1B"/>
         </svg>
         <span>Profile</span>
       </a>
@@ -219,6 +291,8 @@
 
   </main>
 
+  <!-- External JavaScript -->
   <script src="../Javascript/T.quote.js"></script>
+
 </body>
 </html>

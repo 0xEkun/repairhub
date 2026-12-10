@@ -1,4 +1,5 @@
 
+const API_BASE_URL = "https://repairhub-backend-production-f8d0ba67.up.railway.app/api/v1";
 const form = document.getElementById("verificationForm");
 const inputs = document.querySelectorAll(".code-input");
 const resendButton = document.getElementById("resendCode");
