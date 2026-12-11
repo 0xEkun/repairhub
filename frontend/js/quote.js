@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // ======================================================
 // TASK 1: SELECT PAGE ELEMENTS & SET INITIAL STATE
 // ======================================================
@@ -371,6 +372,8 @@ function showFeedbackMessage(message) {
   }, 3500);
 }
 
+=======
+>>>>>>> 23a3b7efa06082ee9b94d5c66b5663e1670d22dc
 
 (function () {
   'use strict';
