@@ -1,16 +1,180 @@
-@import "tailwindcss";
-
-<<<<<<< HEAD
-@theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #033EFF;
-  --color-brand-dark: #022FD6;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-=======
-  @theme {
-    --color-brand: #033EFF;
-    --color-brand-dark: #022ECC;
-    --font-sans: "Inter", system-ui, sans-serif;
+
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #eef2f9;
+  overflow: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+/* Background blobs */
+
+.blob {
+  position: absolute;
+  border-radius: 100%;
+}
+.blob-1 {
+  width: 320px;
+  height: 320px;
+  top: 80px;
+  right: -60px;
+  background: radial-gradient(circle at 35% 35%, #a9c9ff, #3d7bff);
+  filter: blur(2px);
+}
+.blob-2 {
+  width: 180px;
+  height: 180px;
+  top: 55%;
+  left: -100px;
+  background: radial-gradient(circle at 60% 40%, #8fb6ff, #2f6bff);
+  filter: blur(2px);
+}
+.blob-3 {
+  width: 700px;
+  height: 700px;
+  right: -350px;
+  bottom: -400px;
+  background-color: #dde6fa;
+  opacity: 0.8;
+}
+
+/* Card */
+
+.card {
+  position: relative;
+  z-index: 1;
+  background-color: white;
+  border-radius: 28px;
+  padding: 90px 60px 70px;
+  width: 100%;
+  max-width: 590px;
+  text-align: center;
+}
+.card-heading {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.card-subtitle {
+  font-size: 14px;
+  color: #555555;
+  margin-top: 12px;
+}
+
+/* Code boxes */
+
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin: 40px 0 55px;
+}
+.otp-input {
+  width: 82px;
+  height: 82px;
+  border: none;
+  border-radius: 20px;
+  background-color: #d9d9d9;
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #111111;
+  outline: none;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.otp-input:focus {
+  box-shadow: 0 0 0 2px #1240ea;
+}
+.otp-input.filled {
+  background-color: transparent;
+}
+
+/* Verify button */
+
+.verify-button {
+  width: 260px;
+  height: 50px;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  background-color: white;
+  color: #444444;
+  font-family: "Inter", sans-serif;
+  font-size: 17px;
+  cursor: not-allowed;
+  transition: background-color 0.2s, color 0.2s;
+}
+.verify-button:not(:disabled) {
+  background-color: #1240ea;
+  border-color: #1240ea;
+  color: white;
+  cursor: pointer;
+}
+.verify-button:not(:disabled):hover {
+  background-color: #0d33c4;
+}
+
+/* Resend */
+
+.resend-text {
+  font-size: 14px;
+  color: #444444;
+  margin-top: 16px;
+}
+.resend-link {
+  border: none;
+  background: none;
+  color: #1240ea;
+  text-decoration: underline;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.resend-link:disabled {
+  color: #999999;
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+/* Success / error message */
+
+.message {
+  font-size: 14px;
+  margin-top: 12px;
+  min-height: 18px;
+}
+.message.success {
+  color: #1a8a3a;
+}
+.message.error {
+  color: #d92d20;
+}
+
+/* Phones */
+
+@media (max-width: 500px) {
+  .card {
+    padding: 50px 24px;
   }
->>>>>>> bec649ab6686b9009a303111b2a66363182b6ad5
+  .otp-inputs {
+    gap: 12px;
+  }
+  .otp-input {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+  }
+  .verify-button {
+    width: 100%;
+  }
+}
