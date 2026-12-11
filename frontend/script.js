@@ -7,8 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const signupForm = document.getElementById("customer-signup-form");
   const techSignupForm = document.getElementById("tech-signup-form");
   const loginForm = document.getElementById("customer-login-form");
-
-  // Switch between screens cleanly
+const PhoneInput = document.getElementById("phone").value.trim();
+ const techPhone = document.getElementById("tech-phone")
+ 
+ 
+// Switch between screens cleanly
   function showScreen(targetId) {
     screens.forEach((screen) => {
       screen.classList.remove("active");
@@ -54,20 +57,24 @@ document.addEventListener("DOMContentLoaded", () => {
   function setButtonLoading(form, isLoading, loadingText, defaultText) {
     const btn = form.querySelector('button[type="submit"]');
     if (!btn) return;
-    btn.disabled = isLoading;
+  btn.disabled = isLoading;
     btn.textContent = isLoading ? loadingText : defaultText;
   }
+
+
+
+
 
   // === 1. CUSTOMER SIGN-UP (POST /auth/register) ===
   if (signupForm) {
     signupForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const fullName = document.getElementById("fullname")?.value.trim() || "";
       const email = document.getElementById("email")?.value.trim() || "";
       const password = document.getElementById("password")?.value || "";
       const agreedToTerms = document.getElementById("terms")?.checked;
-
+      const phone = PhoneInput.value.trim();   
+const fullName = document.getElementById("fullname").value.trim();
       if (!agreedToTerms) {
         alert("Please agree to the Terms of Service and Privacy Policy.");
         return;
@@ -82,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
           body: JSON.stringify({
             fullName,
             email,
+            phone,
             password,
             role: "CUSTOMER"
           })
@@ -113,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const fullName = document.getElementById("tech-fullname")?.value.trim() || "";
       const email = document.getElementById("tech-email")?.value.trim() || "";
       const password = document.getElementById("tech-password")?.value || "";
+      const phone = techphone.value.trim();
       const specialtySelect = document.getElementById("tech-specialty");
       const specialtyValue = specialtySelect ? specialtySelect.value : "";
       const agreedToTerms = document.getElementById("tech-terms")?.checked;
@@ -131,6 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
           body: JSON.stringify({
             fullName,
             email,
+            phone,
             password,
             role: "TECHNICIAN"
           })
